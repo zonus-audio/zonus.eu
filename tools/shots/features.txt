@@ -1,0 +1,338 @@
+# The pictures of the features page: `== feature x y w h` (the crop, in points), then the steps to it.
+# `open layout|project` starts Zonus afresh; features_driver.rs has the other steps.
+== punch 0 26 640 360
+open arr|$S
+size 1000 560
+zoom .8
+scroll 712 330
+at 20
+cmd 2050
+at 26.7
+cmd 2051
+cmd 204f
+at 17.8
+== count-in 0 0 640 360
+open arr|$S
+size 1000 560
+zoom .8
+scroll 700 0
+on Count-In
+on Count-In
+on Transport
+move 330 250
+== metronome 0 0 640 420
+open arr|$S
+cmd 2030
+win last
+size 640 420
+on Metronome
+== smart-tool 0 80 640 360
+open arr|$S
+size 1000 600
+zoom 3 2.2
+scroll 0 800
+clip Gtr Arp|0
+== crossfades 0 80 640 360
+open arr|$S
+size 1000 560
+zoom 3.4
+scroll 5850 240
+drag 700 220 560 220
+idle 3
+zoom 3.4 2
+scroll 5850 480
+== ripple 0 0 640 360
+open arr|$S
+size 1000 560
+zoom .8
+scroll 700 0
+clip Kick|0
+cmd 2010
+cmd 2010
+on Edit
+move 160 283
+== folders 0 82 640 360
+open arr|$S
+size 1000 560
+zoom .5
+scroll 380 0
+track DRUMS
+cmd 205b
+idle 3
+track GUITARS
+== regions 0 82 640 360
+open arr|$S
+size 1000 560
+zoom .22
+scroll 200 0
+rclick 400 125
+idle 2
+== spectral-waveforms 0 82 640 360
+open arr|$S
+size 1000 560
+zoom 1.1
+scroll 980 0
+cmd 209b
+idle 60
+== track-templates 0 0 380 190
+open arr|$S
+size 1100 700
+rclick 80 210
+idle 2
+on Save Track as Template
+idle 3
+win last
+== quantise 220 250 640 360
+open piano|$S
+size 1100 640
+clip Keys|0
+idle 4
+drag 1000 580 10 300
+key cmd+a
+idle 2
+rclick 420 340
+idle 3
+on Quantise to
+idle 3
+== midi-out 0 0 740 416
+open arr|$S
+cmd 2006
+win last
+wheel 300 200 0 -20
+idle 2
+click 270 285
+idle 2
+click 270 285
+idle 2
+win 1
+size 1100 640
+zoom .5
+scroll 0 420
+track Keys
+rclick 60 350
+idle 2
+on Output...
+idle 3
+move 110 400
+== control-surface 0 0 640 360
+open arr|$S
+files $MIDIMAP
+cmd 2030
+win last
+size 640 400
+on MIDI Control
+idle 2
+on ...
+idle 2
+on Import
+idle 5
+== stretch 112 280 640 360
+open arr|$S
+size 1100 640
+zoom 1.1
+scroll 980 0
+clip Bass|0
+rclick 500 470
+wheel 620 400 0 -30
+idle 2
+on Time & Pitch
+idle 4
+== tempo-map 0 80 640 272
+open tempo|$RAMPS
+size 900 500
+zoom .3
+== tempo-detect 0 82 640 360
+open arr|$S
+size 1000 560
+zoom .8
+scroll 700 0
+clip Room|0
+cmd 203f
+idle 60
+== sends 180 290 640 360
+open mix|$S
+size 1280 760
+click 222 397
+idle 3
+== vca 0 380 640 360
+open mix|$S
+size 1280 760
+cmd 2012
+idle 2
+click 52 685
+idle 2
+== multichannel 60 400 640 360
+open mix|$S
+size 1280 760
+rclick 80 200
+idle 2
+on Channels
+idle 3
+== loudness 880 290 400 430
+open mix|$S
+size 1280 760
+at 45
+cmd 2015
+pump 900
+== freeze 0 82 640 360
+open arr|$S
+size 1000 560
+zoom .5
+scroll 380 100
+track Bass
+cmd 207a
+idle 3
+poll 60
+idle 5
+alerts
+== cc-automation 0 180 640 360
+open arr|$S
+size 1100 640
+zoom .5
+cmd 2025
+scroll 0 420
+rclick 60 300
+idle 2
+on Envelopes
+idle 3
+on Amp
+idle 3
+on Gain
+idle 3
+rclick 60 314
+idle 2
+on Written by
+idle 3
+== native-devices 80 70 640 390
+open mix|$S
+size 1280 760
+click 150 469
+idle 3
+== preset-browser 828 76 448 424
+open browser|$S
+size 1280 1000
+on Presets
+idle 4
+== sidechain 0 0 640 360
+open arrfx|$S
+size 1280 760
+track Bass
+dbl 700 242
+idle 10
+win last
+click 198 41
+idle 2
+click 209 104
+idle 3
+click 198 41
+idle 3
+== backends 0 0 640 286
+open arr|$S
+cmd 2006
+win last
+size 640 520
+== latency 0 0 470 200
+open arr|$S
+cmd 2006
+win last
+size 640 520
+on Measure latency
+idle 3
+win last
+== multi-device 0 0 640 520
+open arr|$S
+cmd 2006
+win last
+size 640 520
+click 220 167
+idle 4
+click 270 167
+idle 4
+== docking 0 0 1280 760
+open dock|$S
+size 1280 760
+zoom .5
+scroll 380 0
+track Gtr Arp
+clip Gtr Arp|1
+at 45
+cmd 2015
+pump 300
+== workspaces 60 340 640 360
+open mix|$S
+size 1100 700
+on View
+on Workspaces
+idle 3
+on Save Workspace
+idle 3
+type Mixing
+key return
+idle 3
+on View
+on Workspaces
+idle 3
+on Save Workspace
+idle 3
+type Recording
+key return
+idle 3
+on View
+on Workspaces
+idle 3
+== shortcuts 0 0 640 360
+open arr|$S
+cmd 2030
+win last
+size 640 460
+== undo-history 0 0 400 225
+open arr|$S
+size 1000 560
+zoom .8
+scroll 700 0
+clip Kick|0
+cmd 2036
+idle 3
+on Edit
+move 110 41
+== archive 0 0 640 360
+open arr|$S
+size 1000 560
+zoom .8
+scroll 700 0
+on File
+move 110 130
+== audio-import 0 0 460 296
+open arr|$S
+files $S/media/vox-chorus.wav|$S/media/riser.wav|$S/media/gtr-intro.wav
+cmd 2005
+idle 4
+win last
+== export 0 0 460 420
+open arr|$S
+cmd 2079
+idle 3
+win last
+== reaper 0 0 640 360
+open arr|
+files $RPP
+cmd 208e
+idle 100
+size 1000 560
+zoom .5
+scroll 380 0
+on File
+move 130 193
+== mcp 0 0 640 150
+open arr|$S
+cmd 2030
+win last
+size 1100 420
+on AI Assistance
+idle 2
+click 304 57
+idle 2
+key down
+key return
+idle 3
+size 640 420

@@ -1,0 +1,7732 @@
+{
+ "format": "zonus-project",
+ "formatVersion": 4,
+ "writtenBy": "1.0.0",
+ "sampleRate": 48000.0,
+ "graph": {
+  "boxes": [
+   {
+    "id": "9b08923d10c67fd994b2b8fda02f34a6",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 30.0,
+     "param.knee": 12.0,
+     "param.makeup": 1.0,
+     "param.ratio": 2.0,
+     "param.release": 150.0,
+     "param.threshold": -12.0,
+     "presetName": "Gentle Glue"
+    }
+   },
+   {
+    "id": "781f9c58d6645fa9e8a8529f035efa25",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "saturation",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.bias": 0.0,
+     "param.character": 0.0,
+     "param.drive": 3.0,
+     "param.mix": 0.5,
+     "param.os": 1.0,
+     "param.output": 0.0,
+     "presetName": "Tape Glue"
+    }
+   },
+   {
+    "id": "311624273bfd1d338d0038ec42650644",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "9b08923d10c67fd994b2b8fda02f34a6",
+      "781f9c58d6645fa9e8a8529f035efa25"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "9b08923d10c67fd994b2b8fda02f34a6"
+       },
+       {
+        "k": 0,
+        "d": "781f9c58d6645fa9e8a8529f035efa25"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "8a7d43b578633074b7970386fee29476",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "311624273bfd1d338d0038ec42650644"
+     ],
+     "gain": 0.86,
+     "heightPx": 58,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "DRUMS",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2069425,
+     "isFolder": true
+    }
+   },
+   {
+    "id": "65aa9c8279f248b08cb4a0d7d6225675",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "kick-verse.wav",
+     "muted": false,
+     "name": "Kick",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778
+    }
+   },
+   {
+    "id": "3b5f3d86268ecc45dc6bf1e1a399f82a",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "kick-chorus.wav",
+     "muted": false,
+     "name": "Kick",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "ed038db4de38378426d0b944a2863a7f",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "kick-verse.wav",
+     "muted": false,
+     "name": "Kick",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "03e0a813bdc2ae9963d2e49085ef3430",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "kick-chorus.wav",
+     "muted": false,
+     "name": "Kick",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "28ce6f2410645d51c6f8da3eabe19f58",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "eq",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.b10byp": 0.0,
+     "param.b10dsc": 0.0,
+     "param.b10dyn": 0.0,
+     "param.b10freq": 200.0,
+     "param.b10gain": 0.0,
+     "param.b10on": 0.0,
+     "param.b10q": 1.0,
+     "param.b10solo": 0.0,
+     "param.b10type": 1.0,
+     "param.b11byp": 0.0,
+     "param.b11dsc": 0.0,
+     "param.b11dyn": 0.0,
+     "param.b11freq": 800.0,
+     "param.b11gain": 0.0,
+     "param.b11on": 0.0,
+     "param.b11q": 1.0,
+     "param.b11solo": 0.0,
+     "param.b11type": 1.0,
+     "param.b12byp": 0.0,
+     "param.b12dsc": 0.0,
+     "param.b12dyn": 0.0,
+     "param.b12freq": 2000.0,
+     "param.b12gain": 0.0,
+     "param.b12on": 0.0,
+     "param.b12q": 1.0,
+     "param.b12solo": 0.0,
+     "param.b12type": 1.0,
+     "param.b13byp": 0.0,
+     "param.b13dsc": 0.0,
+     "param.b13dyn": 0.0,
+     "param.b13freq": 4000.0,
+     "param.b13gain": 0.0,
+     "param.b13on": 0.0,
+     "param.b13q": 1.0,
+     "param.b13solo": 0.0,
+     "param.b13type": 1.0,
+     "param.b14byp": 0.0,
+     "param.b14dsc": 0.0,
+     "param.b14dyn": 0.0,
+     "param.b14freq": 6500.0,
+     "param.b14gain": 0.0,
+     "param.b14on": 0.0,
+     "param.b14q": 1.0,
+     "param.b14solo": 0.0,
+     "param.b14type": 1.0,
+     "param.b15byp": 0.0,
+     "param.b15dsc": 0.0,
+     "param.b15dyn": 0.0,
+     "param.b15freq": 10000.0,
+     "param.b15gain": 0.0,
+     "param.b15on": 0.0,
+     "param.b15q": 1.0,
+     "param.b15solo": 0.0,
+     "param.b15type": 1.0,
+     "param.b16byp": 0.0,
+     "param.b16dsc": 0.0,
+     "param.b16dyn": 0.0,
+     "param.b16freq": 16000.0,
+     "param.b16gain": 0.0,
+     "param.b16on": 0.0,
+     "param.b16q": 1.0,
+     "param.b16solo": 0.0,
+     "param.b16type": 1.0,
+     "param.b1byp": 0.0,
+     "param.b1dsc": 0.0,
+     "param.b1dyn": 0.0,
+     "param.b1freq": 80.0,
+     "param.b1gain": 5.0,
+     "param.b1on": 1.0,
+     "param.b1q": 0.7,
+     "param.b1solo": 0.0,
+     "param.b1type": 0.0,
+     "param.b2byp": 0.0,
+     "param.b2dsc": 0.0,
+     "param.b2dyn": 0.0,
+     "param.b2freq": 500.0,
+     "param.b2gain": 0.0,
+     "param.b2on": 1.0,
+     "param.b2q": 1.0,
+     "param.b2solo": 0.0,
+     "param.b2type": 1.0,
+     "param.b3byp": 0.0,
+     "param.b3dsc": 0.0,
+     "param.b3dyn": 0.0,
+     "param.b3freq": 3000.0,
+     "param.b3gain": 0.0,
+     "param.b3on": 1.0,
+     "param.b3q": 1.0,
+     "param.b3solo": 0.0,
+     "param.b3type": 1.0,
+     "param.b4byp": 0.0,
+     "param.b4dsc": 0.0,
+     "param.b4dyn": 0.0,
+     "param.b4freq": 8000.0,
+     "param.b4gain": 0.0,
+     "param.b4on": 1.0,
+     "param.b4q": 0.7,
+     "param.b4solo": 0.0,
+     "param.b4type": 2.0,
+     "param.b5byp": 0.0,
+     "param.b5dsc": 0.0,
+     "param.b5dyn": 0.0,
+     "param.b5freq": 60.0,
+     "param.b5gain": 0.0,
+     "param.b5on": 0.0,
+     "param.b5q": 1.0,
+     "param.b5solo": 0.0,
+     "param.b5type": 1.0,
+     "param.b6byp": 0.0,
+     "param.b6dsc": 0.0,
+     "param.b6dyn": 0.0,
+     "param.b6freq": 1500.0,
+     "param.b6gain": 0.0,
+     "param.b6on": 0.0,
+     "param.b6q": 1.0,
+     "param.b6solo": 0.0,
+     "param.b6type": 1.0,
+     "param.b7byp": 0.0,
+     "param.b7dsc": 0.0,
+     "param.b7dyn": 0.0,
+     "param.b7freq": 5000.0,
+     "param.b7gain": 0.0,
+     "param.b7on": 0.0,
+     "param.b7q": 1.0,
+     "param.b7solo": 0.0,
+     "param.b7type": 1.0,
+     "param.b8byp": 0.0,
+     "param.b8dsc": 0.0,
+     "param.b8dyn": 0.0,
+     "param.b8freq": 12000.0,
+     "param.b8gain": 0.0,
+     "param.b8on": 0.0,
+     "param.b8q": 1.0,
+     "param.b8solo": 0.0,
+     "param.b8type": 1.0,
+     "param.b9byp": 0.0,
+     "param.b9dsc": 0.0,
+     "param.b9dyn": 0.0,
+     "param.b9freq": 40.0,
+     "param.b9gain": 0.0,
+     "param.b9on": 0.0,
+     "param.b9q": 1.0,
+     "param.b9solo": 0.0,
+     "param.b9type": 1.0,
+     "presetName": "Bass Boost"
+    }
+   },
+   {
+    "id": "0af438d297524d6af51e8722c21b6092",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "gate",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 1.0,
+     "param.hold": 50.0,
+     "param.hyst": 3.0,
+     "param.range": -60.0,
+     "param.release": 200.0,
+     "param.scext": 0.0,
+     "param.threshold": -40.0,
+     "presetName": "Gate"
+    }
+   },
+   {
+    "id": "d2d5844307f062cec7b317d94d1fe09f",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "28ce6f2410645d51c6f8da3eabe19f58",
+      "0af438d297524d6af51e8722c21b6092"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "28ce6f2410645d51c6f8da3eabe19f58"
+       },
+       {
+        "k": 0,
+        "d": "0af438d297524d6af51e8722c21b6092"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "984181177906159644f9794cdd933160",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "65aa9c8279f248b08cb4a0d7d6225675",
+      "3b5f3d86268ecc45dc6bf1e1a399f82a",
+      "ed038db4de38378426d0b944a2863a7f",
+      "03e0a813bdc2ae9963d2e49085ef3430"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "d2d5844307f062cec7b317d94d1fe09f"
+     ],
+     "gain": 0.9,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Kick",
+     "pan": 0.0,
+     "parent": "8a7d43b578633074b7970386fee29476",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2069425
+    }
+   },
+   {
+    "id": "633a50eee0f9e038eb8f624fb804d820",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "snare-verse.wav",
+     "muted": false,
+     "name": "Snare",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778
+    }
+   },
+   {
+    "id": "6d4b9adbebcd1f5ec9c18070b6d13089",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "snare-chorus.wav",
+     "muted": false,
+     "name": "Snare",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "93b05a04cd085b71ba6676b3651c5253",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "snare-verse.wav",
+     "muted": false,
+     "name": "Snare",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "2257989fef829c88f6ced90a71d2af72",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "snare-chorus.wav",
+     "muted": false,
+     "name": "Snare",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "092fdddf18f2c41c5d92b243e0fd67dd",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 25.0,
+     "param.knee": 3.0,
+     "param.makeup": 3.0,
+     "param.ratio": 4.0,
+     "param.release": 60.0,
+     "param.threshold": -16.0,
+     "presetName": "Drum Punch"
+    }
+   },
+   {
+    "id": "420b0ebe378c74dc7eb0adf422cedafb",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "092fdddf18f2c41c5d92b243e0fd67dd"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "092fdddf18f2c41c5d92b243e0fd67dd"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c76abf436fa84dcaac0ae4e2f729b4c8",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "633a50eee0f9e038eb8f624fb804d820",
+      "6d4b9adbebcd1f5ec9c18070b6d13089",
+      "93b05a04cd085b71ba6676b3651c5253",
+      "2257989fef829c88f6ced90a71d2af72"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "420b0ebe378c74dc7eb0adf422cedafb"
+     ],
+     "gain": 0.62,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Snare",
+     "pan": 0.0,
+     "parent": "8a7d43b578633074b7970386fee29476",
+     "phaseInvert": false,
+     "sends": [
+      {
+       "target": "216363698b529b4a97b750923ceb3ffd",
+       "gain": 0.28,
+       "pan": 0.0,
+       "tap": 0,
+       "mute": false,
+       "phase": false
+      }
+     ],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2069425
+    }
+   },
+   {
+    "id": "6bd0638b4d100d8fdaf0105ba06c05a1",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "hats-verse.wav",
+     "muted": false,
+     "name": "Hats",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778
+    }
+   },
+   {
+    "id": "92f3277b62c82185d55ec1a581daad10",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "hats-chorus.wav",
+     "muted": false,
+     "name": "Hats",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "6856e45b95c76ab488bafad959d54505",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "hats-verse.wav",
+     "muted": false,
+     "name": "Hats",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "56363b4be779c4703b7dae0495918694",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "hats-chorus.wav",
+     "muted": false,
+     "name": "Hats",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "07564931edcf6109ea6d5547ae966193",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "eq",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.b10byp": 0.0,
+     "param.b10dsc": 0.0,
+     "param.b10dyn": 0.0,
+     "param.b10freq": 200.0,
+     "param.b10gain": 0.0,
+     "param.b10on": 0.0,
+     "param.b10q": 1.0,
+     "param.b10solo": 0.0,
+     "param.b10type": 1.0,
+     "param.b11byp": 0.0,
+     "param.b11dsc": 0.0,
+     "param.b11dyn": 0.0,
+     "param.b11freq": 800.0,
+     "param.b11gain": 0.0,
+     "param.b11on": 0.0,
+     "param.b11q": 1.0,
+     "param.b11solo": 0.0,
+     "param.b11type": 1.0,
+     "param.b12byp": 0.0,
+     "param.b12dsc": 0.0,
+     "param.b12dyn": 0.0,
+     "param.b12freq": 2000.0,
+     "param.b12gain": 0.0,
+     "param.b12on": 0.0,
+     "param.b12q": 1.0,
+     "param.b12solo": 0.0,
+     "param.b12type": 1.0,
+     "param.b13byp": 0.0,
+     "param.b13dsc": 0.0,
+     "param.b13dyn": 0.0,
+     "param.b13freq": 4000.0,
+     "param.b13gain": 0.0,
+     "param.b13on": 0.0,
+     "param.b13q": 1.0,
+     "param.b13solo": 0.0,
+     "param.b13type": 1.0,
+     "param.b14byp": 0.0,
+     "param.b14dsc": 0.0,
+     "param.b14dyn": 0.0,
+     "param.b14freq": 6500.0,
+     "param.b14gain": 0.0,
+     "param.b14on": 0.0,
+     "param.b14q": 1.0,
+     "param.b14solo": 0.0,
+     "param.b14type": 1.0,
+     "param.b15byp": 0.0,
+     "param.b15dsc": 0.0,
+     "param.b15dyn": 0.0,
+     "param.b15freq": 10000.0,
+     "param.b15gain": 0.0,
+     "param.b15on": 0.0,
+     "param.b15q": 1.0,
+     "param.b15solo": 0.0,
+     "param.b15type": 1.0,
+     "param.b16byp": 0.0,
+     "param.b16dsc": 0.0,
+     "param.b16dyn": 0.0,
+     "param.b16freq": 16000.0,
+     "param.b16gain": 0.0,
+     "param.b16on": 0.0,
+     "param.b16q": 1.0,
+     "param.b16solo": 0.0,
+     "param.b16type": 1.0,
+     "param.b1byp": 0.0,
+     "param.b1dsc": 0.0,
+     "param.b1dyn": 0.0,
+     "param.b1freq": 120.0,
+     "param.b1gain": -18.0,
+     "param.b1on": 1.0,
+     "param.b1q": 0.7,
+     "param.b1solo": 0.0,
+     "param.b1type": 0.0,
+     "param.b2byp": 0.0,
+     "param.b2dsc": 0.0,
+     "param.b2dyn": 0.0,
+     "param.b2freq": 500.0,
+     "param.b2gain": 0.0,
+     "param.b2on": 1.0,
+     "param.b2q": 1.0,
+     "param.b2solo": 0.0,
+     "param.b2type": 1.0,
+     "param.b3byp": 0.0,
+     "param.b3dsc": 0.0,
+     "param.b3dyn": 0.0,
+     "param.b3freq": 3000.0,
+     "param.b3gain": 0.0,
+     "param.b3on": 1.0,
+     "param.b3q": 1.0,
+     "param.b3solo": 0.0,
+     "param.b3type": 1.0,
+     "param.b4byp": 0.0,
+     "param.b4dsc": 0.0,
+     "param.b4dyn": 0.0,
+     "param.b4freq": 8000.0,
+     "param.b4gain": 0.0,
+     "param.b4on": 1.0,
+     "param.b4q": 0.7,
+     "param.b4solo": 0.0,
+     "param.b4type": 2.0,
+     "param.b5byp": 0.0,
+     "param.b5dsc": 0.0,
+     "param.b5dyn": 0.0,
+     "param.b5freq": 60.0,
+     "param.b5gain": 0.0,
+     "param.b5on": 0.0,
+     "param.b5q": 1.0,
+     "param.b5solo": 0.0,
+     "param.b5type": 1.0,
+     "param.b6byp": 0.0,
+     "param.b6dsc": 0.0,
+     "param.b6dyn": 0.0,
+     "param.b6freq": 1500.0,
+     "param.b6gain": 0.0,
+     "param.b6on": 0.0,
+     "param.b6q": 1.0,
+     "param.b6solo": 0.0,
+     "param.b6type": 1.0,
+     "param.b7byp": 0.0,
+     "param.b7dsc": 0.0,
+     "param.b7dyn": 0.0,
+     "param.b7freq": 5000.0,
+     "param.b7gain": 0.0,
+     "param.b7on": 0.0,
+     "param.b7q": 1.0,
+     "param.b7solo": 0.0,
+     "param.b7type": 1.0,
+     "param.b8byp": 0.0,
+     "param.b8dsc": 0.0,
+     "param.b8dyn": 0.0,
+     "param.b8freq": 12000.0,
+     "param.b8gain": 0.0,
+     "param.b8on": 0.0,
+     "param.b8q": 1.0,
+     "param.b8solo": 0.0,
+     "param.b8type": 1.0,
+     "param.b9byp": 0.0,
+     "param.b9dsc": 0.0,
+     "param.b9dyn": 0.0,
+     "param.b9freq": 40.0,
+     "param.b9gain": 0.0,
+     "param.b9on": 0.0,
+     "param.b9q": 1.0,
+     "param.b9solo": 0.0,
+     "param.b9type": 1.0,
+     "presetName": "Low Cut"
+    }
+   },
+   {
+    "id": "9b16f809fdb17f5447997b6bdb3d1150",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "07564931edcf6109ea6d5547ae966193"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "07564931edcf6109ea6d5547ae966193"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "b2d87d5e29c0e596b2109307abd8952c",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "6bd0638b4d100d8fdaf0105ba06c05a1",
+      "92f3277b62c82185d55ec1a581daad10",
+      "6856e45b95c76ab488bafad959d54505",
+      "56363b4be779c4703b7dae0495918694"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "9b16f809fdb17f5447997b6bdb3d1150"
+     ],
+     "gain": 0.42,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Hats",
+     "pan": 0.22,
+     "parent": "8a7d43b578633074b7970386fee29476",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2069425
+    }
+   },
+   {
+    "id": "8ab12c32f6f22f41538e504edc52bdca",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "room-verse.wav",
+     "muted": false,
+     "name": "Room",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778
+    }
+   },
+   {
+    "id": "1aa4b64091b1078e926baeafe79a27e6",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "room-chorus.wav",
+     "muted": false,
+     "name": "Room",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "a20ab57c360c4979a7cf94d7b6bcb64f",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "room-verse.wav",
+     "muted": false,
+     "name": "Room",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "445fad2a92d3043afcf249f3d4e441c3",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "room-chorus.wav",
+     "muted": false,
+     "name": "Room",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "7b6471e2103ef3c21fdaf62548f2f8ed",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 2.0,
+     "param.knee": 0.0,
+     "param.makeup": 8.0,
+     "param.ratio": 12.0,
+     "param.release": 100.0,
+     "param.threshold": -36.0,
+     "presetName": "Parallel Crush"
+    }
+   },
+   {
+    "id": "7bc73a83fd63ed5ba385ac4bda9bf98c",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "7b6471e2103ef3c21fdaf62548f2f8ed"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "7b6471e2103ef3c21fdaf62548f2f8ed"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "110d7c25ccf3d0b35815a3d516a91f39",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "8ab12c32f6f22f41538e504edc52bdca",
+      "1aa4b64091b1078e926baeafe79a27e6",
+      "a20ab57c360c4979a7cf94d7b6bcb64f",
+      "445fad2a92d3043afcf249f3d4e441c3"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "7bc73a83fd63ed5ba385ac4bda9bf98c"
+     ],
+     "gain": 0.2,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Room",
+     "pan": 0.0,
+     "parent": "8a7d43b578633074b7970386fee29476",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2069425
+    }
+   },
+   {
+    "id": "0526ef7026988f4fe5a8181b691406be",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "bass-verse.wav",
+     "muted": false,
+     "name": "Bass verse",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778
+    }
+   },
+   {
+    "id": "6a4a5ed7c4cf8b966d59298c4b3c74f7",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "bass-chorus.wav",
+     "muted": false,
+     "name": "Bass chorus",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "9ae085bf0b500a3f1e715c0bdf6da8e1",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "bass-verse.wav",
+     "muted": false,
+     "name": "Bass verse",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "60b7d02b0b813439c2fa7b1f9d5200ef",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "bass-chorus.wav",
+     "muted": false,
+     "name": "Bass chorus",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "8d04999d54b9693c961cadbcb7ebb70c",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 8.0,
+     "param.knee": 6.0,
+     "param.makeup": 4.0,
+     "param.ratio": 5.0,
+     "param.release": 120.0,
+     "param.threshold": -22.0,
+     "presetName": "Bass Tighten"
+    }
+   },
+   {
+    "id": "47715c45fb0af1e3ec007b1be1830294",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "saturation",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.bias": 0.25,
+     "param.character": 1.0,
+     "param.drive": 9.0,
+     "param.mix": 1.0,
+     "param.os": 1.0,
+     "param.output": 0.0,
+     "presetName": "Tube Warmth"
+    }
+   },
+   {
+    "id": "0938233cff9e48403c67523f81633acf",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "8d04999d54b9693c961cadbcb7ebb70c",
+      "47715c45fb0af1e3ec007b1be1830294"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "8d04999d54b9693c961cadbcb7ebb70c"
+       },
+       {
+        "k": 0,
+        "d": "47715c45fb0af1e3ec007b1be1830294"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "1badb4f513b45a3901da01354f468977",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "0526ef7026988f4fe5a8181b691406be",
+      "6a4a5ed7c4cf8b966d59298c4b3c74f7",
+      "9ae085bf0b500a3f1e715c0bdf6da8e1",
+      "60b7d02b0b813439c2fa7b1f9d5200ef"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "0938233cff9e48403c67523f81633acf"
+     ],
+     "gain": 0.62,
+     "heightPx": 58,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Bass",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -1656832
+    }
+   },
+   {
+    "id": "f2ead0a808085f68891ba6ad998a0e31",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "eq",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.b10byp": 0.0,
+     "param.b10dsc": 0.0,
+     "param.b10dyn": 0.0,
+     "param.b10freq": 200.0,
+     "param.b10gain": 0.0,
+     "param.b10on": 0.0,
+     "param.b10q": 1.0,
+     "param.b10solo": 0.0,
+     "param.b10type": 1.0,
+     "param.b11byp": 0.0,
+     "param.b11dsc": 0.0,
+     "param.b11dyn": 0.0,
+     "param.b11freq": 800.0,
+     "param.b11gain": 0.0,
+     "param.b11on": 0.0,
+     "param.b11q": 1.0,
+     "param.b11solo": 0.0,
+     "param.b11type": 1.0,
+     "param.b12byp": 0.0,
+     "param.b12dsc": 0.0,
+     "param.b12dyn": 0.0,
+     "param.b12freq": 2000.0,
+     "param.b12gain": 0.0,
+     "param.b12on": 0.0,
+     "param.b12q": 1.0,
+     "param.b12solo": 0.0,
+     "param.b12type": 1.0,
+     "param.b13byp": 0.0,
+     "param.b13dsc": 0.0,
+     "param.b13dyn": 0.0,
+     "param.b13freq": 4000.0,
+     "param.b13gain": 0.0,
+     "param.b13on": 0.0,
+     "param.b13q": 1.0,
+     "param.b13solo": 0.0,
+     "param.b13type": 1.0,
+     "param.b14byp": 0.0,
+     "param.b14dsc": 0.0,
+     "param.b14dyn": 0.0,
+     "param.b14freq": 6500.0,
+     "param.b14gain": 0.0,
+     "param.b14on": 0.0,
+     "param.b14q": 1.0,
+     "param.b14solo": 0.0,
+     "param.b14type": 1.0,
+     "param.b15byp": 0.0,
+     "param.b15dsc": 0.0,
+     "param.b15dyn": 0.0,
+     "param.b15freq": 10000.0,
+     "param.b15gain": 0.0,
+     "param.b15on": 0.0,
+     "param.b15q": 1.0,
+     "param.b15solo": 0.0,
+     "param.b15type": 1.0,
+     "param.b16byp": 0.0,
+     "param.b16dsc": 0.0,
+     "param.b16dyn": 0.0,
+     "param.b16freq": 16000.0,
+     "param.b16gain": 0.0,
+     "param.b16on": 0.0,
+     "param.b16q": 1.0,
+     "param.b16solo": 0.0,
+     "param.b16type": 1.0,
+     "param.b1byp": 0.0,
+     "param.b1dsc": 0.0,
+     "param.b1dyn": 0.0,
+     "param.b1freq": 100.0,
+     "param.b1gain": 0.0,
+     "param.b1on": 1.0,
+     "param.b1q": 0.7,
+     "param.b1solo": 0.0,
+     "param.b1type": 0.0,
+     "param.b2byp": 0.0,
+     "param.b2dsc": 0.0,
+     "param.b2dyn": 0.0,
+     "param.b2freq": 500.0,
+     "param.b2gain": 0.0,
+     "param.b2on": 1.0,
+     "param.b2q": 1.0,
+     "param.b2solo": 0.0,
+     "param.b2type": 1.0,
+     "param.b3byp": 0.0,
+     "param.b3dsc": 0.0,
+     "param.b3dyn": 0.0,
+     "param.b3freq": 3000.0,
+     "param.b3gain": 0.0,
+     "param.b3on": 1.0,
+     "param.b3q": 1.0,
+     "param.b3solo": 0.0,
+     "param.b3type": 1.0,
+     "param.b4byp": 0.0,
+     "param.b4dsc": 0.0,
+     "param.b4dyn": 0.0,
+     "param.b4freq": 12000.0,
+     "param.b4gain": 4.0,
+     "param.b4on": 1.0,
+     "param.b4q": 0.7,
+     "param.b4solo": 0.0,
+     "param.b4type": 2.0,
+     "param.b5byp": 0.0,
+     "param.b5dsc": 0.0,
+     "param.b5dyn": 0.0,
+     "param.b5freq": 60.0,
+     "param.b5gain": 0.0,
+     "param.b5on": 0.0,
+     "param.b5q": 1.0,
+     "param.b5solo": 0.0,
+     "param.b5type": 1.0,
+     "param.b6byp": 0.0,
+     "param.b6dsc": 0.0,
+     "param.b6dyn": 0.0,
+     "param.b6freq": 1500.0,
+     "param.b6gain": 0.0,
+     "param.b6on": 0.0,
+     "param.b6q": 1.0,
+     "param.b6solo": 0.0,
+     "param.b6type": 1.0,
+     "param.b7byp": 0.0,
+     "param.b7dsc": 0.0,
+     "param.b7dyn": 0.0,
+     "param.b7freq": 5000.0,
+     "param.b7gain": 0.0,
+     "param.b7on": 0.0,
+     "param.b7q": 1.0,
+     "param.b7solo": 0.0,
+     "param.b7type": 1.0,
+     "param.b8byp": 0.0,
+     "param.b8dsc": 0.0,
+     "param.b8dyn": 0.0,
+     "param.b8freq": 12000.0,
+     "param.b8gain": 0.0,
+     "param.b8on": 0.0,
+     "param.b8q": 1.0,
+     "param.b8solo": 0.0,
+     "param.b8type": 1.0,
+     "param.b9byp": 0.0,
+     "param.b9dsc": 0.0,
+     "param.b9dyn": 0.0,
+     "param.b9freq": 40.0,
+     "param.b9gain": 0.0,
+     "param.b9on": 0.0,
+     "param.b9q": 1.0,
+     "param.b9solo": 0.0,
+     "param.b9type": 1.0,
+     "presetName": "Air"
+    }
+   },
+   {
+    "id": "4aa71c38686e80a9f8af8c793287d050",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "f2ead0a808085f68891ba6ad998a0e31"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "f2ead0a808085f68891ba6ad998a0e31"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "b09258ce27fca832436c6d2a9c4792da",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "4aa71c38686e80a9f8af8c793287d050"
+     ],
+     "gain": 0.9,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "GUITARS",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -12335714,
+     "isFolder": true
+    }
+   },
+   {
+    "id": "56fe09f7de26c45bfad9d3a90add12e3",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.4,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-intro.wav",
+     "muted": false,
+     "name": "Arp intro",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0
+    }
+   },
+   {
+    "id": "236955e7f56ab44e5c35d7ed5057326c",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-verse.wav",
+     "muted": false,
+     "name": "Arp verse",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 17.77777777777778,
+     "followTempo": true,
+     "followBeats": 32.0,
+     "stretchRatio": 1.0,
+     "warpMarkers": [
+      {
+       "srcSec": 0.0,
+       "dstSec": 0.0,
+       "beat": 0.0,
+       "auto": true
+      },
+      {
+       "srcSec": 1.1111111111111112,
+       "dstSec": 1.1111111111111112,
+       "beat": 2.0
+      },
+      {
+       "srcSec": 1.9444444444444446,
+       "dstSec": 2.011111111111111,
+       "beat": 3.62
+      },
+      {
+       "srcSec": 2.7777777777777777,
+       "dstSec": 2.7777777777777777,
+       "beat": 5.0
+      },
+      {
+       "srcSec": 3.8888888888888893,
+       "dstSec": 3.8111111111111113,
+       "beat": 6.86
+      },
+      {
+       "srcSec": 4.444444444444445,
+       "dstSec": 4.444444444444445,
+       "beat": 8.0
+      },
+      {
+       "srcSec": 5.555555555555555,
+       "dstSec": 5.666666666666667,
+       "beat": 10.2
+      },
+      {
+       "srcSec": 6.666666666666667,
+       "dstSec": 6.666666666666667,
+       "beat": 12.0
+      },
+      {
+       "srcSec": 7.777777777777779,
+       "dstSec": 7.711111111111112,
+       "beat": 13.88
+      },
+      {
+       "srcSec": 8.88888888888889,
+       "dstSec": 8.88888888888889,
+       "beat": 16.0
+      },
+      {
+       "srcSec": 17.77777777777778,
+       "dstSec": 17.77777777777778,
+       "beat": 32.0,
+       "auto": true
+      }
+     ]
+    }
+   },
+   {
+    "id": "6072c48f60b6cbb1dc98da8ae58b7c6a",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-verse.wav",
+     "muted": false,
+     "name": "Arp verse",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 53.333333333333336
+    }
+   },
+   {
+    "id": "62dd8a70852380c4deb135fa75dd67de",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 3.5,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 8.88888888888889,
+     "loopEnabled": false,
+     "media": "gtr-intro.wav",
+     "muted": false,
+     "name": "Arp outro",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 88.88888888888889
+    }
+   },
+   {
+    "id": "ae541ad6987c88bbdde8bcb9a4d5e415",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 30.0,
+     "param.knee": 12.0,
+     "param.makeup": 1.0,
+     "param.ratio": 2.0,
+     "param.release": 150.0,
+     "param.threshold": -12.0,
+     "presetName": "Gentle Glue"
+    }
+   },
+   {
+    "id": "f90ee1f29ec096091a4236678f2bbba3",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "shunt",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false
+    }
+   },
+   {
+    "id": "4573f54181cc8265cfbf40b8f0cc8de3",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "delay",
+     "dryMute": true,
+     "mix": 0.55,
+     "muted": false,
+     "soloed": false,
+     "param.div": 3.0,
+     "param.dmod": 1.0,
+     "param.feedback": 0.45,
+     "param.highcut": 8000.0,
+     "param.mix": 0.3,
+     "param.sync": 1.0,
+     "presetName": "Dotted 1/8"
+    }
+   },
+   {
+    "id": "b732f694b866517ea260db3c6e6291d2",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "chorus",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.rate": 0.35,
+     "param.depth": 0.7,
+     "param.mix": 0.45,
+     "param.spread": 1.0,
+     "presetName": "Lush"
+    }
+   },
+   {
+    "id": "6ffc71e44d14075defba436b3cd5b001",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "shimmer",
+     "dryMute": true,
+     "mix": 0.6,
+     "muted": false,
+     "soloed": false,
+     "param.damping": 0.4,
+     "param.feedback": 0.55,
+     "param.highcut": 7000.0,
+     "param.lowcut": 220.0,
+     "param.mix": 0.4,
+     "param.shift": 12.0,
+     "param.size": 0.8,
+     "param.width": 1.0,
+     "presetName": "Octave Shimmer"
+    }
+   },
+   {
+    "id": "4d90f55185689935421b8cb9fa50ecd7",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "dimension",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.width": 1.6,
+     "param.bassmono": 150.0,
+     "param.space": 0.5,
+     "param.rate": 0.3,
+     "param.mix": 1.0,
+     "presetName": "Wide"
+    }
+   },
+   {
+    "id": "c9d459c502eee0ab56c2adc08c65f067",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "ae541ad6987c88bbdde8bcb9a4d5e415",
+      "f90ee1f29ec096091a4236678f2bbba3",
+      "4573f54181cc8265cfbf40b8f0cc8de3",
+      "b732f694b866517ea260db3c6e6291d2",
+      "6ffc71e44d14075defba436b3cd5b001",
+      "4d90f55185689935421b8cb9fa50ecd7"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "ae541ad6987c88bbdde8bcb9a4d5e415"
+       },
+       {
+        "k": 2,
+        "c": [
+         {
+          "k": 0,
+          "d": "f90ee1f29ec096091a4236678f2bbba3"
+         },
+         {
+          "k": 1,
+          "c": [
+           {
+            "k": 0,
+            "d": "4573f54181cc8265cfbf40b8f0cc8de3"
+           },
+           {
+            "k": 0,
+            "d": "b732f694b866517ea260db3c6e6291d2"
+           }
+          ]
+         },
+         {
+          "k": 0,
+          "d": "6ffc71e44d14075defba436b3cd5b001"
+         }
+        ]
+       },
+       {
+        "k": 0,
+        "d": "4d90f55185689935421b8cb9fa50ecd7"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "509bbd4d947899a4fcc9e97f6a4b3989",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "56fe09f7de26c45bfad9d3a90add12e3",
+      "236955e7f56ab44e5c35d7ed5057326c",
+      "6072c48f60b6cbb1dc98da8ae58b7c6a",
+      "62dd8a70852380c4deb135fa75dd67de"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "c9d459c502eee0ab56c2adc08c65f067"
+     ],
+     "gain": 0.5,
+     "heightPx": 70,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Gtr Arp",
+     "pan": 0.0,
+     "parent": "b09258ce27fca832436c6d2a9c4792da",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -12335714
+    }
+   },
+   {
+    "id": "96d604649da4ef01606363ab05222fb2",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-chorus-l.wav",
+     "muted": false,
+     "name": "Strum L",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "a22f35720f616fb4221de112a1d6956c",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-chorus-l.wav",
+     "muted": false,
+     "name": "Strum L",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "5a58b185775c303c551b7f9da0996d52",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "amp",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.gain": 2.5,
+     "param.bass": 5.0,
+     "param.mid": 6.0,
+     "param.treble": 6.0,
+     "param.presence": 4.0,
+     "param.master": 5.0,
+     "param.resonance": 3.0,
+     "presetName": "Clean-ish (edge of breakup)"
+    }
+   },
+   {
+    "id": "9bde81635a427c37ead6b3cbade562bc",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "cab",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.spk": 0.0,
+     "param.res": 75.0,
+     "param.top": 5000.0,
+     "param.mic1": 0.0,
+     "param.pos1": 0.15,
+     "param.dist1": 2.0,
+     "param.lvl1": 0.0,
+     "param.lvl2": -60.0,
+     "presetName": "57 on the cap, vintage"
+    }
+   },
+   {
+    "id": "7d500f7cbcefd0a747679714b4fab101",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "5a58b185775c303c551b7f9da0996d52",
+      "9bde81635a427c37ead6b3cbade562bc"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "5a58b185775c303c551b7f9da0996d52"
+       },
+       {
+        "k": 0,
+        "d": "9bde81635a427c37ead6b3cbade562bc"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "f47076520f81f60c96e1689405adc011",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "96d604649da4ef01606363ab05222fb2",
+      "a22f35720f616fb4221de112a1d6956c"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "7d500f7cbcefd0a747679714b4fab101"
+     ],
+     "gain": 0.42,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Gtr L",
+     "pan": -0.75,
+     "parent": "b09258ce27fca832436c6d2a9c4792da",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -12335714
+    }
+   },
+   {
+    "id": "5e819615f69b31ce0570ceeead0faada",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-chorus-r.wav",
+     "muted": false,
+     "name": "Strum R",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "4c736db374d0df35a0c2995f40498cb3",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "gtr-chorus-r.wav",
+     "muted": false,
+     "name": "Strum R",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "2d6b76db51ed2f1599f8eee797b9580f",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "amp",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.gain": 2.5,
+     "param.bass": 5.0,
+     "param.mid": 6.0,
+     "param.treble": 6.0,
+     "param.presence": 4.0,
+     "param.master": 5.0,
+     "param.resonance": 3.0,
+     "presetName": "Clean-ish (edge of breakup)"
+    }
+   },
+   {
+    "id": "c2134f15500b2f292f6c48f65d2c2938",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "cab",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.spk": 2.0,
+     "param.res": 75.0,
+     "param.mic1": 0.0,
+     "param.pos1": 0.25,
+     "param.dist1": 2.0,
+     "param.lvl1": 0.0,
+     "param.mic2": 2.0,
+     "param.pos2": 0.45,
+     "param.dist2": 4.0,
+     "param.lvl2": -2.0,
+     "presetName": "57 and ribbon, the pair"
+    }
+   },
+   {
+    "id": "439e7fa9987aa6bdd805f5d25e80dfff",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "2d6b76db51ed2f1599f8eee797b9580f",
+      "c2134f15500b2f292f6c48f65d2c2938"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "2d6b76db51ed2f1599f8eee797b9580f"
+       },
+       {
+        "k": 0,
+        "d": "c2134f15500b2f292f6c48f65d2c2938"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "1ad8df8e608d9499c98c9e514ce74654",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "5e819615f69b31ce0570ceeead0faada",
+      "4c736db374d0df35a0c2995f40498cb3"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "439e7fa9987aa6bdd805f5d25e80dfff"
+     ],
+     "gain": 0.42,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Gtr R",
+     "pan": 0.75,
+     "parent": "b09258ce27fca832436c6d2a9c4792da",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -12335714
+    }
+   },
+   {
+    "id": "fc5ab8f2f33dc30a8f1233c76f31b692",
+    "type": "MidiClip",
+    "props": {
+     "name": "Keys verse",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 2496,
+       "n": 71,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 14,
+       "len": 2496,
+       "n": 76,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 28,
+       "len": 2496,
+       "n": 79,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 42,
+       "len": 2496,
+       "n": 83,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 2640,
+       "len": 1056,
+       "n": 71,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 2654,
+       "len": 1056,
+       "n": 76,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 2668,
+       "len": 1056,
+       "n": 79,
+       "v": 51,
+       "ch": 1
+      },
+      {
+       "t": 2682,
+       "len": 1056,
+       "n": 83,
+       "v": 48,
+       "ch": 1
+      },
+      {
+       "t": 3360,
+       "len": 432,
+       "n": 91,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 3600,
+       "len": 432,
+       "n": 95,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 2496,
+       "n": 67,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 3854,
+       "len": 2496,
+       "n": 72,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 3868,
+       "len": 2496,
+       "n": 76,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 3882,
+       "len": 2496,
+       "n": 83,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 5760,
+       "len": 432,
+       "n": 95,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 6240,
+       "len": 432,
+       "n": 88,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 6480,
+       "len": 1056,
+       "n": 67,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 6494,
+       "len": 1056,
+       "n": 72,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 6508,
+       "len": 1056,
+       "n": 76,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 6522,
+       "len": 1056,
+       "n": 83,
+       "v": 50,
+       "ch": 1
+      },
+      {
+       "t": 7200,
+       "len": 432,
+       "n": 95,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 2496,
+       "n": 71,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 7694,
+       "len": 2496,
+       "n": 74,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 7708,
+       "len": 2496,
+       "n": 79,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 7722,
+       "len": 2496,
+       "n": 86,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 10320,
+       "len": 1056,
+       "n": 71,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 10334,
+       "len": 1056,
+       "n": 74,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 10348,
+       "len": 1056,
+       "n": 79,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 10362,
+       "len": 1056,
+       "n": 86,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 11040,
+       "len": 432,
+       "n": 91,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 11280,
+       "len": 432,
+       "n": 98,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 2496,
+       "n": 69,
+       "v": 82,
+       "ch": 1
+      },
+      {
+       "t": 11534,
+       "len": 2496,
+       "n": 74,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 11548,
+       "len": 2496,
+       "n": 78,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 11562,
+       "len": 2496,
+       "n": 86,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 13440,
+       "len": 432,
+       "n": 98,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 13920,
+       "len": 432,
+       "n": 90,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 14160,
+       "len": 1056,
+       "n": 69,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 14174,
+       "len": 1056,
+       "n": 74,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 14188,
+       "len": 1056,
+       "n": 78,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 14202,
+       "len": 1056,
+       "n": 86,
+       "v": 48,
+       "ch": 1
+      },
+      {
+       "t": 14880,
+       "len": 432,
+       "n": 98,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 2496,
+       "n": 71,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 15374,
+       "len": 2496,
+       "n": 76,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 15388,
+       "len": 2496,
+       "n": 79,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 15402,
+       "len": 2496,
+       "n": 83,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 18000,
+       "len": 1056,
+       "n": 71,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 18014,
+       "len": 1056,
+       "n": 76,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 18028,
+       "len": 1056,
+       "n": 79,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 18042,
+       "len": 1056,
+       "n": 83,
+       "v": 46,
+       "ch": 1
+      },
+      {
+       "t": 18720,
+       "len": 432,
+       "n": 91,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 18960,
+       "len": 432,
+       "n": 95,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 2496,
+       "n": 67,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 19214,
+       "len": 2496,
+       "n": 72,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 19228,
+       "len": 2496,
+       "n": 76,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 19242,
+       "len": 2496,
+       "n": 83,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 21120,
+       "len": 432,
+       "n": 95,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 21600,
+       "len": 432,
+       "n": 88,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 21840,
+       "len": 1056,
+       "n": 67,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 21854,
+       "len": 1056,
+       "n": 72,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 21868,
+       "len": 1056,
+       "n": 76,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 21882,
+       "len": 1056,
+       "n": 83,
+       "v": 53,
+       "ch": 1
+      },
+      {
+       "t": 22560,
+       "len": 432,
+       "n": 95,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 2496,
+       "n": 71,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 23054,
+       "len": 2496,
+       "n": 74,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 23068,
+       "len": 2496,
+       "n": 79,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 23082,
+       "len": 2496,
+       "n": 86,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 25680,
+       "len": 1056,
+       "n": 71,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 25694,
+       "len": 1056,
+       "n": 74,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 25708,
+       "len": 1056,
+       "n": 79,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 25722,
+       "len": 1056,
+       "n": 86,
+       "v": 50,
+       "ch": 1
+      },
+      {
+       "t": 26400,
+       "len": 432,
+       "n": 91,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 26640,
+       "len": 432,
+       "n": 98,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 2496,
+       "n": 69,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 26894,
+       "len": 2496,
+       "n": 74,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 26908,
+       "len": 2496,
+       "n": 78,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 26922,
+       "len": 2496,
+       "n": 86,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 28800,
+       "len": 432,
+       "n": 98,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 29280,
+       "len": 432,
+       "n": 90,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 29520,
+       "len": 1056,
+       "n": 69,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 29534,
+       "len": 1056,
+       "n": 74,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 29548,
+       "len": 1056,
+       "n": 78,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 29562,
+       "len": 1056,
+       "n": 86,
+       "v": 44,
+       "ch": 1
+      },
+      {
+       "t": 30240,
+       "len": 432,
+       "n": 98,
+       "v": 79,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 30720,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "43d27ba05c5fa7d24ddab100962c4706",
+    "type": "MidiClip",
+    "props": {
+     "name": "Keys chorus",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 1344,
+       "n": 67,
+       "v": 99,
+       "ch": 1
+      },
+      {
+       "t": 14,
+       "len": 1344,
+       "n": 72,
+       "v": 91,
+       "ch": 1
+      },
+      {
+       "t": 28,
+       "len": 1344,
+       "n": 76,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 42,
+       "len": 1344,
+       "n": 79,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 1440,
+       "len": 864,
+       "n": 67,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 1454,
+       "len": 864,
+       "n": 72,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 1468,
+       "len": 864,
+       "n": 76,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 1482,
+       "len": 864,
+       "n": 79,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 2880,
+       "len": 768,
+       "n": 67,
+       "v": 81,
+       "ch": 1
+      },
+      {
+       "t": 2894,
+       "len": 768,
+       "n": 72,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 2908,
+       "len": 768,
+       "n": 76,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 2922,
+       "len": 768,
+       "n": 79,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 3360,
+       "len": 432,
+       "n": 88,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 3600,
+       "len": 432,
+       "n": 91,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 1344,
+       "n": 69,
+       "v": 99,
+       "ch": 1
+      },
+      {
+       "t": 3854,
+       "len": 1344,
+       "n": 74,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 3868,
+       "len": 1344,
+       "n": 78,
+       "v": 88,
+       "ch": 1
+      },
+      {
+       "t": 3882,
+       "len": 1344,
+       "n": 81,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 5280,
+       "len": 864,
+       "n": 69,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 5294,
+       "len": 864,
+       "n": 74,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 5308,
+       "len": 864,
+       "n": 78,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 5322,
+       "len": 864,
+       "n": 81,
+       "v": 49,
+       "ch": 1
+      },
+      {
+       "t": 5760,
+       "len": 432,
+       "n": 93,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 6240,
+       "len": 432,
+       "n": 90,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 6720,
+       "len": 768,
+       "n": 69,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 6734,
+       "len": 768,
+       "n": 74,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 6748,
+       "len": 768,
+       "n": 78,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 6762,
+       "len": 768,
+       "n": 81,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 7200,
+       "len": 432,
+       "n": 93,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 1344,
+       "n": 71,
+       "v": 94,
+       "ch": 1
+      },
+      {
+       "t": 7694,
+       "len": 1344,
+       "n": 76,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 7708,
+       "len": 1344,
+       "n": 79,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 7722,
+       "len": 1344,
+       "n": 83,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 9120,
+       "len": 864,
+       "n": 71,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 9134,
+       "len": 864,
+       "n": 76,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 9148,
+       "len": 864,
+       "n": 79,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 9162,
+       "len": 864,
+       "n": 83,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 10560,
+       "len": 768,
+       "n": 71,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 10574,
+       "len": 768,
+       "n": 76,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 10588,
+       "len": 768,
+       "n": 79,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 10602,
+       "len": 768,
+       "n": 83,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 11040,
+       "len": 432,
+       "n": 91,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 11280,
+       "len": 432,
+       "n": 95,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 1344,
+       "n": 71,
+       "v": 91,
+       "ch": 1
+      },
+      {
+       "t": 11534,
+       "len": 1344,
+       "n": 74,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 11548,
+       "len": 1344,
+       "n": 79,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 11562,
+       "len": 1344,
+       "n": 83,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 12960,
+       "len": 864,
+       "n": 71,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 12974,
+       "len": 864,
+       "n": 74,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 12988,
+       "len": 864,
+       "n": 79,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 13002,
+       "len": 864,
+       "n": 83,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 13440,
+       "len": 432,
+       "n": 95,
+       "v": 53,
+       "ch": 1
+      },
+      {
+       "t": 13920,
+       "len": 432,
+       "n": 91,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 14400,
+       "len": 768,
+       "n": 71,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 14414,
+       "len": 768,
+       "n": 74,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 14428,
+       "len": 768,
+       "n": 79,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 14442,
+       "len": 768,
+       "n": 83,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 14880,
+       "len": 432,
+       "n": 95,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 1344,
+       "n": 67,
+       "v": 88,
+       "ch": 1
+      },
+      {
+       "t": 15374,
+       "len": 1344,
+       "n": 72,
+       "v": 81,
+       "ch": 1
+      },
+      {
+       "t": 15388,
+       "len": 1344,
+       "n": 76,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 15402,
+       "len": 1344,
+       "n": 79,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 16800,
+       "len": 864,
+       "n": 67,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 16814,
+       "len": 864,
+       "n": 72,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 16828,
+       "len": 864,
+       "n": 76,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 16842,
+       "len": 864,
+       "n": 79,
+       "v": 51,
+       "ch": 1
+      },
+      {
+       "t": 18240,
+       "len": 768,
+       "n": 67,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 18254,
+       "len": 768,
+       "n": 72,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 18268,
+       "len": 768,
+       "n": 76,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 18282,
+       "len": 768,
+       "n": 79,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 18720,
+       "len": 432,
+       "n": 88,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 18960,
+       "len": 432,
+       "n": 91,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 1344,
+       "n": 69,
+       "v": 92,
+       "ch": 1
+      },
+      {
+       "t": 19214,
+       "len": 1344,
+       "n": 74,
+       "v": 90,
+       "ch": 1
+      },
+      {
+       "t": 19228,
+       "len": 1344,
+       "n": 78,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 19242,
+       "len": 1344,
+       "n": 81,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 20640,
+       "len": 864,
+       "n": 69,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 20654,
+       "len": 864,
+       "n": 74,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 20668,
+       "len": 864,
+       "n": 78,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 20682,
+       "len": 864,
+       "n": 81,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 21120,
+       "len": 432,
+       "n": 93,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 21600,
+       "len": 432,
+       "n": 90,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 22080,
+       "len": 768,
+       "n": 69,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 22094,
+       "len": 768,
+       "n": 74,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 22108,
+       "len": 768,
+       "n": 78,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 22122,
+       "len": 768,
+       "n": 81,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 22560,
+       "len": 432,
+       "n": 93,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 1344,
+       "n": 71,
+       "v": 92,
+       "ch": 1
+      },
+      {
+       "t": 23054,
+       "len": 1344,
+       "n": 76,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 23068,
+       "len": 1344,
+       "n": 79,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 23082,
+       "len": 1344,
+       "n": 83,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 24480,
+       "len": 864,
+       "n": 71,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 24494,
+       "len": 864,
+       "n": 76,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 24508,
+       "len": 864,
+       "n": 79,
+       "v": 53,
+       "ch": 1
+      },
+      {
+       "t": 24522,
+       "len": 864,
+       "n": 83,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 25920,
+       "len": 768,
+       "n": 71,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 25934,
+       "len": 768,
+       "n": 76,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 25948,
+       "len": 768,
+       "n": 79,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 25962,
+       "len": 768,
+       "n": 83,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 26400,
+       "len": 432,
+       "n": 91,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 26640,
+       "len": 432,
+       "n": 95,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 1344,
+       "n": 71,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 26894,
+       "len": 1344,
+       "n": 74,
+       "v": 93,
+       "ch": 1
+      },
+      {
+       "t": 26908,
+       "len": 1344,
+       "n": 79,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 26922,
+       "len": 1344,
+       "n": 83,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 28320,
+       "len": 864,
+       "n": 71,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 28334,
+       "len": 864,
+       "n": 74,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 28348,
+       "len": 864,
+       "n": 79,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 28362,
+       "len": 864,
+       "n": 83,
+       "v": 53,
+       "ch": 1
+      },
+      {
+       "t": 28800,
+       "len": 432,
+       "n": 95,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 29280,
+       "len": 432,
+       "n": 91,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 29760,
+       "len": 768,
+       "n": 71,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 29774,
+       "len": 768,
+       "n": 74,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 29788,
+       "len": 768,
+       "n": 79,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 29802,
+       "len": 768,
+       "n": 83,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 30240,
+       "len": 432,
+       "n": 95,
+       "v": 77,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 61440,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "6031daeae1665865a8c1c974196bb2b4",
+    "type": "MidiClip",
+    "props": {
+     "name": "Keys verse",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 2496,
+       "n": 71,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 14,
+       "len": 2496,
+       "n": 76,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 28,
+       "len": 2496,
+       "n": 79,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 42,
+       "len": 2496,
+       "n": 83,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 2640,
+       "len": 1056,
+       "n": 71,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 2654,
+       "len": 1056,
+       "n": 76,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 2668,
+       "len": 1056,
+       "n": 79,
+       "v": 49,
+       "ch": 1
+      },
+      {
+       "t": 2682,
+       "len": 1056,
+       "n": 83,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 3360,
+       "len": 432,
+       "n": 91,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 3600,
+       "len": 432,
+       "n": 95,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 2496,
+       "n": 67,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 3854,
+       "len": 2496,
+       "n": 72,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 3868,
+       "len": 2496,
+       "n": 76,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 3882,
+       "len": 2496,
+       "n": 83,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 5760,
+       "len": 432,
+       "n": 95,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 6240,
+       "len": 432,
+       "n": 88,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 6480,
+       "len": 1056,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 6494,
+       "len": 1056,
+       "n": 72,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 6508,
+       "len": 1056,
+       "n": 76,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 6522,
+       "len": 1056,
+       "n": 83,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 7200,
+       "len": 432,
+       "n": 95,
+       "v": 81,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 2496,
+       "n": 71,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 7694,
+       "len": 2496,
+       "n": 74,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 7708,
+       "len": 2496,
+       "n": 79,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 7722,
+       "len": 2496,
+       "n": 86,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 10320,
+       "len": 1056,
+       "n": 71,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 10334,
+       "len": 1056,
+       "n": 74,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 10348,
+       "len": 1056,
+       "n": 79,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 10362,
+       "len": 1056,
+       "n": 86,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 11040,
+       "len": 432,
+       "n": 91,
+       "v": 60,
+       "ch": 1
+      },
+      {
+       "t": 11280,
+       "len": 432,
+       "n": 98,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 2496,
+       "n": 69,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 11534,
+       "len": 2496,
+       "n": 74,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 11548,
+       "len": 2496,
+       "n": 78,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 11562,
+       "len": 2496,
+       "n": 86,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 13440,
+       "len": 432,
+       "n": 98,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 13920,
+       "len": 432,
+       "n": 90,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 14160,
+       "len": 1056,
+       "n": 69,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 14174,
+       "len": 1056,
+       "n": 74,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 14188,
+       "len": 1056,
+       "n": 78,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 14202,
+       "len": 1056,
+       "n": 86,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 14880,
+       "len": 432,
+       "n": 98,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 2496,
+       "n": 71,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 15374,
+       "len": 2496,
+       "n": 76,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 15388,
+       "len": 2496,
+       "n": 79,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 15402,
+       "len": 2496,
+       "n": 83,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 18000,
+       "len": 1056,
+       "n": 71,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 18014,
+       "len": 1056,
+       "n": 76,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 18028,
+       "len": 1056,
+       "n": 79,
+       "v": 49,
+       "ch": 1
+      },
+      {
+       "t": 18042,
+       "len": 1056,
+       "n": 83,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 18720,
+       "len": 432,
+       "n": 91,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 18960,
+       "len": 432,
+       "n": 95,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 2496,
+       "n": 67,
+       "v": 91,
+       "ch": 1
+      },
+      {
+       "t": 19214,
+       "len": 2496,
+       "n": 72,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 19228,
+       "len": 2496,
+       "n": 76,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 19242,
+       "len": 2496,
+       "n": 83,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 21120,
+       "len": 432,
+       "n": 95,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 21600,
+       "len": 432,
+       "n": 88,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 21840,
+       "len": 1056,
+       "n": 67,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 21854,
+       "len": 1056,
+       "n": 72,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 21868,
+       "len": 1056,
+       "n": 76,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 21882,
+       "len": 1056,
+       "n": 83,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 22560,
+       "len": 432,
+       "n": 95,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 2496,
+       "n": 71,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 23054,
+       "len": 2496,
+       "n": 74,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 23068,
+       "len": 2496,
+       "n": 79,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 23082,
+       "len": 2496,
+       "n": 86,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 25680,
+       "len": 1056,
+       "n": 71,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 25694,
+       "len": 1056,
+       "n": 74,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 25708,
+       "len": 1056,
+       "n": 79,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 25722,
+       "len": 1056,
+       "n": 86,
+       "v": 52,
+       "ch": 1
+      },
+      {
+       "t": 26400,
+       "len": 432,
+       "n": 91,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 26640,
+       "len": 432,
+       "n": 98,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 2496,
+       "n": 69,
+       "v": 88,
+       "ch": 1
+      },
+      {
+       "t": 26894,
+       "len": 2496,
+       "n": 74,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 26908,
+       "len": 2496,
+       "n": 78,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 26922,
+       "len": 2496,
+       "n": 86,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 28800,
+       "len": 432,
+       "n": 98,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 29280,
+       "len": 432,
+       "n": 90,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 29520,
+       "len": 1056,
+       "n": 69,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 29534,
+       "len": 1056,
+       "n": 74,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 29548,
+       "len": 1056,
+       "n": 78,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 29562,
+       "len": 1056,
+       "n": 86,
+       "v": 44,
+       "ch": 1
+      },
+      {
+       "t": 30240,
+       "len": 432,
+       "n": 98,
+       "v": 80,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 92160,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "7b8b635852715ad03d23a8475c47c906",
+    "type": "MidiClip",
+    "props": {
+     "name": "Keys chorus",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 1344,
+       "n": 67,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 14,
+       "len": 1344,
+       "n": 72,
+       "v": 93,
+       "ch": 1
+      },
+      {
+       "t": 28,
+       "len": 1344,
+       "n": 76,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 42,
+       "len": 1344,
+       "n": 79,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 1440,
+       "len": 864,
+       "n": 67,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 1454,
+       "len": 864,
+       "n": 72,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 1468,
+       "len": 864,
+       "n": 76,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 1482,
+       "len": 864,
+       "n": 79,
+       "v": 48,
+       "ch": 1
+      },
+      {
+       "t": 2880,
+       "len": 768,
+       "n": 67,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 2894,
+       "len": 768,
+       "n": 72,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 2908,
+       "len": 768,
+       "n": 76,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 2922,
+       "len": 768,
+       "n": 79,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 3360,
+       "len": 432,
+       "n": 88,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 3600,
+       "len": 432,
+       "n": 91,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 1344,
+       "n": 69,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 3854,
+       "len": 1344,
+       "n": 74,
+       "v": 92,
+       "ch": 1
+      },
+      {
+       "t": 3868,
+       "len": 1344,
+       "n": 78,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 3882,
+       "len": 1344,
+       "n": 81,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 5280,
+       "len": 864,
+       "n": 69,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 5294,
+       "len": 864,
+       "n": 74,
+       "v": 67,
+       "ch": 1
+      },
+      {
+       "t": 5308,
+       "len": 864,
+       "n": 78,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 5322,
+       "len": 864,
+       "n": 81,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 5760,
+       "len": 432,
+       "n": 93,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 6240,
+       "len": 432,
+       "n": 90,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 6720,
+       "len": 768,
+       "n": 69,
+       "v": 82,
+       "ch": 1
+      },
+      {
+       "t": 6734,
+       "len": 768,
+       "n": 74,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 6748,
+       "len": 768,
+       "n": 78,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 6762,
+       "len": 768,
+       "n": 81,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 7200,
+       "len": 432,
+       "n": 93,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 1344,
+       "n": 71,
+       "v": 93,
+       "ch": 1
+      },
+      {
+       "t": 7694,
+       "len": 1344,
+       "n": 76,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 7708,
+       "len": 1344,
+       "n": 79,
+       "v": 88,
+       "ch": 1
+      },
+      {
+       "t": 7722,
+       "len": 1344,
+       "n": 83,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 9120,
+       "len": 864,
+       "n": 71,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 9134,
+       "len": 864,
+       "n": 76,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 9148,
+       "len": 864,
+       "n": 79,
+       "v": 54,
+       "ch": 1
+      },
+      {
+       "t": 9162,
+       "len": 864,
+       "n": 83,
+       "v": 51,
+       "ch": 1
+      },
+      {
+       "t": 10560,
+       "len": 768,
+       "n": 71,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 10574,
+       "len": 768,
+       "n": 76,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 10588,
+       "len": 768,
+       "n": 79,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 10602,
+       "len": 768,
+       "n": 83,
+       "v": 63,
+       "ch": 1
+      },
+      {
+       "t": 11040,
+       "len": 432,
+       "n": 91,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 11280,
+       "len": 432,
+       "n": 95,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 1344,
+       "n": 71,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 11534,
+       "len": 1344,
+       "n": 74,
+       "v": 85,
+       "ch": 1
+      },
+      {
+       "t": 11548,
+       "len": 1344,
+       "n": 79,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 11562,
+       "len": 1344,
+       "n": 83,
+       "v": 76,
+       "ch": 1
+      },
+      {
+       "t": 12960,
+       "len": 864,
+       "n": 71,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 12974,
+       "len": 864,
+       "n": 74,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 12988,
+       "len": 864,
+       "n": 79,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 13002,
+       "len": 864,
+       "n": 83,
+       "v": 49,
+       "ch": 1
+      },
+      {
+       "t": 13440,
+       "len": 432,
+       "n": 95,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 13920,
+       "len": 432,
+       "n": 91,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 14400,
+       "len": 768,
+       "n": 71,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 14414,
+       "len": 768,
+       "n": 74,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 14428,
+       "len": 768,
+       "n": 79,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 14442,
+       "len": 768,
+       "n": 83,
+       "v": 70,
+       "ch": 1
+      },
+      {
+       "t": 14880,
+       "len": 432,
+       "n": 95,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 1344,
+       "n": 67,
+       "v": 96,
+       "ch": 1
+      },
+      {
+       "t": 15374,
+       "len": 1344,
+       "n": 72,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 15388,
+       "len": 1344,
+       "n": 76,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 15402,
+       "len": 1344,
+       "n": 79,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 16800,
+       "len": 864,
+       "n": 67,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 16814,
+       "len": 864,
+       "n": 72,
+       "v": 72,
+       "ch": 1
+      },
+      {
+       "t": 16828,
+       "len": 864,
+       "n": 76,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 16842,
+       "len": 864,
+       "n": 79,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 18240,
+       "len": 768,
+       "n": 67,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 18254,
+       "len": 768,
+       "n": 72,
+       "v": 68,
+       "ch": 1
+      },
+      {
+       "t": 18268,
+       "len": 768,
+       "n": 76,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 18282,
+       "len": 768,
+       "n": 79,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 18720,
+       "len": 432,
+       "n": 88,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 18960,
+       "len": 432,
+       "n": 91,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 1344,
+       "n": 69,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 19214,
+       "len": 1344,
+       "n": 74,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 19228,
+       "len": 1344,
+       "n": 78,
+       "v": 86,
+       "ch": 1
+      },
+      {
+       "t": 19242,
+       "len": 1344,
+       "n": 81,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 20640,
+       "len": 864,
+       "n": 69,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 20654,
+       "len": 864,
+       "n": 74,
+       "v": 69,
+       "ch": 1
+      },
+      {
+       "t": 20668,
+       "len": 864,
+       "n": 78,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 20682,
+       "len": 864,
+       "n": 81,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 21120,
+       "len": 432,
+       "n": 93,
+       "v": 55,
+       "ch": 1
+      },
+      {
+       "t": 21600,
+       "len": 432,
+       "n": 90,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 22080,
+       "len": 768,
+       "n": 69,
+       "v": 80,
+       "ch": 1
+      },
+      {
+       "t": 22094,
+       "len": 768,
+       "n": 74,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 22108,
+       "len": 768,
+       "n": 78,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 22122,
+       "len": 768,
+       "n": 81,
+       "v": 58,
+       "ch": 1
+      },
+      {
+       "t": 22560,
+       "len": 432,
+       "n": 93,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 1344,
+       "n": 71,
+       "v": 87,
+       "ch": 1
+      },
+      {
+       "t": 23054,
+       "len": 1344,
+       "n": 76,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 23068,
+       "len": 1344,
+       "n": 79,
+       "v": 83,
+       "ch": 1
+      },
+      {
+       "t": 23082,
+       "len": 1344,
+       "n": 83,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 24480,
+       "len": 864,
+       "n": 71,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 24494,
+       "len": 864,
+       "n": 76,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 24508,
+       "len": 864,
+       "n": 79,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 24522,
+       "len": 864,
+       "n": 83,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 25920,
+       "len": 768,
+       "n": 71,
+       "v": 79,
+       "ch": 1
+      },
+      {
+       "t": 25934,
+       "len": 768,
+       "n": 76,
+       "v": 78,
+       "ch": 1
+      },
+      {
+       "t": 25948,
+       "len": 768,
+       "n": 79,
+       "v": 65,
+       "ch": 1
+      },
+      {
+       "t": 25962,
+       "len": 768,
+       "n": 83,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26400,
+       "len": 432,
+       "n": 91,
+       "v": 59,
+       "ch": 1
+      },
+      {
+       "t": 26640,
+       "len": 432,
+       "n": 95,
+       "v": 71,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 1344,
+       "n": 71,
+       "v": 98,
+       "ch": 1
+      },
+      {
+       "t": 26894,
+       "len": 1344,
+       "n": 74,
+       "v": 89,
+       "ch": 1
+      },
+      {
+       "t": 26908,
+       "len": 1344,
+       "n": 79,
+       "v": 84,
+       "ch": 1
+      },
+      {
+       "t": 26922,
+       "len": 1344,
+       "n": 83,
+       "v": 74,
+       "ch": 1
+      },
+      {
+       "t": 28320,
+       "len": 864,
+       "n": 71,
+       "v": 77,
+       "ch": 1
+      },
+      {
+       "t": 28334,
+       "len": 864,
+       "n": 74,
+       "v": 61,
+       "ch": 1
+      },
+      {
+       "t": 28348,
+       "len": 864,
+       "n": 79,
+       "v": 57,
+       "ch": 1
+      },
+      {
+       "t": 28362,
+       "len": 864,
+       "n": 83,
+       "v": 48,
+       "ch": 1
+      },
+      {
+       "t": 28800,
+       "len": 432,
+       "n": 95,
+       "v": 56,
+       "ch": 1
+      },
+      {
+       "t": 29280,
+       "len": 432,
+       "n": 91,
+       "v": 64,
+       "ch": 1
+      },
+      {
+       "t": 29760,
+       "len": 768,
+       "n": 71,
+       "v": 75,
+       "ch": 1
+      },
+      {
+       "t": 29774,
+       "len": 768,
+       "n": 74,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 29788,
+       "len": 768,
+       "n": 79,
+       "v": 73,
+       "ch": 1
+      },
+      {
+       "t": 29802,
+       "len": 768,
+       "n": 83,
+       "v": 62,
+       "ch": 1
+      },
+      {
+       "t": 30240,
+       "len": 432,
+       "n": 95,
+       "v": 80,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 122880,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "6b1d5f0224c3a235dd222527c63244e3",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "fmsix",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.algo": 5.0,
+     "param.feedback": 3.0,
+     "param.op1rs": 2.0,
+     "param.op1vs": 4.0,
+     "param.op1r2": 38.0,
+     "param.op1l2": 82.0,
+     "param.op1r3": 28.0,
+     "param.op1l3": 58.0,
+     "param.op1r4": 55.0,
+     "param.op2level": 78.0,
+     "param.op2coarse": 14.0,
+     "param.op2rs": 2.0,
+     "param.op2vs": 5.0,
+     "param.op2r2": 46.0,
+     "param.op2l2": 52.0,
+     "param.op2r3": 30.0,
+     "param.op2l3": 0.0,
+     "param.op2r4": 60.0,
+     "param.op3level": 90.0,
+     "param.op3detune": 8.0,
+     "param.op3rs": 2.0,
+     "param.op3vs": 4.0,
+     "param.op3r2": 32.0,
+     "param.op3l2": 78.0,
+     "param.op3r3": 24.0,
+     "param.op3l3": 52.0,
+     "param.op3r4": 55.0,
+     "param.op4level": 62.0,
+     "param.op4vs": 4.0,
+     "param.op4r2": 38.0,
+     "param.op4l2": 70.0,
+     "param.op4r3": 25.0,
+     "param.op4l3": 38.0,
+     "param.op4r4": 60.0,
+     "param.chorusmix": 0.3,
+     "param.chorusrate": 0.6,
+     "param.chorusdepth": 0.5,
+     "param.choruswidth": 0.6,
+     "param.mm9src": 10.0,
+     "param.mm9dst": 15.0,
+     "param.mm9amt": 0.5,
+     "param.mm10src": 11.0,
+     "param.mm10dst": 22.0,
+     "param.mm10amt": 0.3333,
+     "param.mm11src": 12.0,
+     "param.mm11dst": 24.0,
+     "param.mm11amt": 0.5,
+     "param.mm12src": 13.0,
+     "param.mm12dst": 29.0,
+     "param.mm12amt": 0.4,
+     "param.output": 0.6792,
+     "presetName": "Tine Electric Piano"
+    }
+   },
+   {
+    "id": "b394c3b17ac666bfb292c157fdc0754a",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "tremolo",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.sync": 1.0,
+     "param.div": 3.0,
+     "param.dmod": 0.0,
+     "param.depth": 0.5,
+     "param.shape": 0.0,
+     "param.stereo": 0.0,
+     "param.output": 0.0,
+     "presetName": "Amp Tremolo"
+    }
+   },
+   {
+    "id": "949cc37677d2519b34ac7eb999581b2e",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "plate",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.predelay": 0.0,
+     "param.size": 0.6,
+     "param.decay": 0.6,
+     "param.diffusion": 0.9,
+     "param.bandwidth": 11000.0,
+     "param.damping": 6500.0,
+     "param.moddepth": 0.3,
+     "param.modrate": 0.8,
+     "param.width": 1.0,
+     "param.mix": 0.2,
+     "presetName": "Short Ambience"
+    }
+   },
+   {
+    "id": "a70376bad2555e5ee6d966bcd5a91d4c",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "6b1d5f0224c3a235dd222527c63244e3",
+      "b394c3b17ac666bfb292c157fdc0754a",
+      "949cc37677d2519b34ac7eb999581b2e"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "6b1d5f0224c3a235dd222527c63244e3"
+       },
+       {
+        "k": 0,
+        "d": "b394c3b17ac666bfb292c157fdc0754a"
+       },
+       {
+        "k": 0,
+        "d": "949cc37677d2519b34ac7eb999581b2e"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fe2773247b366e94071bf2f08e9f7f9d",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "a70376bad2555e5ee6d966bcd5a91d4c"
+     ],
+     "gain": 0.34,
+     "heightPx": 66,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Keys",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -4887338,
+     "midiClips": [
+      "fc5ab8f2f33dc30a8f1233c76f31b692",
+      "43d27ba05c5fa7d24ddab100962c4706",
+      "6031daeae1665865a8c1c974196bb2b4",
+      "7b8b635852715ad03d23a8475c47c906"
+     ]
+    }
+   },
+   {
+    "id": "f292fba1db4d584b12872361b88062f1",
+    "type": "MidiClip",
+    "props": {
+     "name": "Pad",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 0,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "e1c0fcedbbcc73a3c87a3b5166779722",
+    "type": "MidiClip",
+    "props": {
+     "name": "Pad lift",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 61440,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "e93045ed77a7365a0bbc963df5d38680",
+    "type": "MidiClip",
+    "props": {
+     "name": "Pad lift",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 15360,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 19200,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 23040,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 26880,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 122880,
+     "windowLengthTick": 30720,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "a5f3b3fa3c1a7547e417d4f13ac72a03",
+    "type": "MidiClip",
+    "props": {
+     "name": "Pad out",
+     "events": [],
+     "fadeInCurve": 1,
+     "fadeInTicks": 0,
+     "fadeOutCurve": 1,
+     "fadeOutTicks": 0,
+     "gain": 1.0,
+     "loopEnabled": false,
+     "loopLengthTicks": 0,
+     "muted": false,
+     "reversed": false,
+     "notes": [
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 52,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 0,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 48,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 60,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 3840,
+       "len": 3800,
+       "n": 64,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 55,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 59,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 7680,
+       "len": 3800,
+       "n": 67,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 50,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 57,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 62,
+       "v": 66,
+       "ch": 1
+      },
+      {
+       "t": 11520,
+       "len": 3800,
+       "n": 66,
+       "v": 66,
+       "ch": 1
+      }
+     ],
+     "timelineTick": 153600,
+     "windowLengthTick": 15360,
+     "windowOffsetTick": 0
+    }
+   },
+   {
+    "id": "11bb4e07ace3ca83c6ff46a4b7ba6c95",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "fmsix",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.algo": 5.0,
+     "param.feedback": 3.0,
+     "param.op1level": 90.0,
+     "param.op1vs": 2.0,
+     "param.op1r1": 34.0,
+     "param.op1r2": 70.0,
+     "param.op1r3": 95.0,
+     "param.op1l3": 96.0,
+     "param.op1r4": 34.0,
+     "param.op2level": 28.0,
+     "param.op2r1": 26.0,
+     "param.op2r2": 60.0,
+     "param.op2l2": 90.0,
+     "param.op2r3": 90.0,
+     "param.op2l3": 70.0,
+     "param.op2r4": 34.0,
+     "param.op3level": 90.0,
+     "param.op3detune": 8.0,
+     "param.op3vs": 2.0,
+     "param.op3r1": 34.0,
+     "param.op3r2": 70.0,
+     "param.op3r3": 95.0,
+     "param.op3l3": 96.0,
+     "param.op3r4": 34.0,
+     "param.op4level": 28.0,
+     "param.op4r1": 26.0,
+     "param.op4r2": 60.0,
+     "param.op4l2": 90.0,
+     "param.op4r3": 90.0,
+     "param.op4l3": 70.0,
+     "param.op4r4": 34.0,
+     "param.op5level": 90.0,
+     "param.op5coarse": 2.0,
+     "param.op5detune": 6.0,
+     "param.op5vs": 2.0,
+     "param.op5r1": 34.0,
+     "param.op5r2": 70.0,
+     "param.op5r3": 95.0,
+     "param.op5l3": 96.0,
+     "param.op5r4": 34.0,
+     "param.op6level": 28.0,
+     "param.op6r1": 26.0,
+     "param.op6r2": 60.0,
+     "param.op6l2": 90.0,
+     "param.op6r3": 90.0,
+     "param.op6l3": 70.0,
+     "param.op6r4": 34.0,
+     "param.unison": 3.0,
+     "param.unidetune": 10.0,
+     "param.unispread": 0.8,
+     "param.chorusmix": 0.45,
+     "param.chorusrate": 0.35,
+     "param.chorusdepth": 0.7,
+     "param.choruswidth": 1.0,
+     "param.reverbmix": 0.3,
+     "param.reverbsize": 1.6,
+     "param.reverbdecay": 4.0,
+     "param.reverbdamp": 5000.0,
+     "param.chorusmode": 1.0,
+     "param.reverbtype": 1.0,
+     "param.mm9src": 10.0,
+     "param.mm9dst": 15.0,
+     "param.mm9amt": 0.5,
+     "param.mm10src": 11.0,
+     "param.mm10dst": 22.0,
+     "param.mm10amt": 0.3333,
+     "param.mm11src": 12.0,
+     "param.mm11dst": 24.0,
+     "param.mm11amt": 0.5,
+     "param.mm12src": 13.0,
+     "param.mm12dst": 29.0,
+     "param.mm12amt": 0.4,
+     "param.output": 0.172,
+     "presetName": "Warm Strata"
+    }
+   },
+   {
+    "id": "411171b4da97fa8037a5ae35f56e5393",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "filter",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false
+    }
+   },
+   {
+    "id": "c69ae2d6308b24cbe3e255b43df9ba79",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "plexdelay",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.lines": 6.0,
+     "param.sync": 0.0,
+     "param.time": 400.0,
+     "param.div": 2.0,
+     "param.dmod": 0.0,
+     "param.size": 0.5,
+     "param.decay": 3.0,
+     "param.diff": 0.8,
+     "param.predelay": 0.0,
+     "param.lowcut": 20.0,
+     "param.highcut": 8000.0,
+     "param.modrate": 0.4,
+     "param.moddepth": 0.3,
+     "param.width": 1.0,
+     "param.hold": 0.0,
+     "param.shift": 0.0,
+     "param.detune": 0.0,
+     "param.grain": 80.0,
+     "param.mix": 0.35,
+     "param.output": 0.0,
+     "presetName": "Plex Ambience"
+    }
+   },
+   {
+    "id": "9f355e742feb67af2331df8142351e6e",
+    "type": "Automation",
+    "props": {
+     "autoKey": "gain",
+     "points": [
+      {
+       "posSec": 0.0,
+       "value": 0.02
+      },
+      {
+       "posSec": 8.88888888888889,
+       "value": 0.5
+      },
+      {
+       "posSec": 13.333333333333334,
+       "value": 0.2
+      },
+      {
+       "posSec": 17.77777777777778,
+       "value": 0.9
+      },
+      {
+       "posSec": 35.333333333333336,
+       "value": 0.9
+      },
+      {
+       "posSec": 35.55555555555556,
+       "value": 0.3
+      },
+      {
+       "posSec": 40.0,
+       "value": 0.75
+      },
+      {
+       "posSec": 44.44444444444444,
+       "value": 0.35
+      },
+      {
+       "posSec": 48.88888888888889,
+       "value": 0.8
+      },
+      {
+       "posSec": 53.333333333333336,
+       "value": 0.2
+      },
+      {
+       "posSec": 68.88888888888889,
+       "value": 0.2
+      },
+      {
+       "posSec": 71.11111111111111,
+       "value": 0.8
+      },
+      {
+       "posSec": 88.88888888888889,
+       "value": 0.7
+      },
+      {
+       "posSec": 96.66666666666667,
+       "value": 0
+      }
+     ],
+     "viewLaneVisible": true,
+     "colour": -9648416
+    }
+   },
+   {
+    "id": "09691290dbcceb43acd62c6ab46977d0",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "11bb4e07ace3ca83c6ff46a4b7ba6c95",
+      "411171b4da97fa8037a5ae35f56e5393",
+      "c69ae2d6308b24cbe3e255b43df9ba79"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "11bb4e07ace3ca83c6ff46a4b7ba6c95"
+       },
+       {
+        "k": 0,
+        "d": "411171b4da97fa8037a5ae35f56e5393"
+       },
+       {
+        "k": 0,
+        "d": "c69ae2d6308b24cbe3e255b43df9ba79"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "2b72143f41483337ef0bfa78e656abc1",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "09691290dbcceb43acd62c6ab46977d0"
+     ],
+     "gain": 0.2,
+     "heightPx": 60,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Pad",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -9648416,
+     "midiClips": [
+      "f292fba1db4d584b12872361b88062f1",
+      "e1c0fcedbbcc73a3c87a3b5166779722",
+      "e93045ed77a7365a0bbc963df5d38680",
+      "a5f3b3fa3c1a7547e417d4f13ac72a03"
+     ],
+     "automation": [
+      "9f355e742feb67af2331df8142351e6e"
+     ]
+    }
+   },
+   {
+    "id": "2eea9771503c14af0b869300dd771fce",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-chorus.wav",
+     "muted": false,
+     "name": "Vox chorus",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "cc848ca9ba9dacdc174907806c5d1484",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-chorus.wav",
+     "muted": false,
+     "name": "Vox chorus",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "43a1069617b768781e331eed15ff355b",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take1.wav",
+     "muted": false,
+     "name": "Take 1",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 1,
+     "takeLane": 0,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "093f85d14ab1016ce9eb979bd57c6140",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take2.wav",
+     "muted": false,
+     "name": "Take 2",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 0,
+     "takeLane": 1,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "bbed9419948e8b3573cdaa085b4e241d",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take3.wav",
+     "muted": false,
+     "name": "Take 3",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 1,
+     "takeLane": 2,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "0785b89e01c32149562e2c56acee0cfb",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take4.wav",
+     "muted": false,
+     "name": "Take 4",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 0,
+     "takeLane": 3,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "61326cc06fac33a854db317f55b59469",
+    "type": "CompGroup",
+    "props": {
+     "name": "Verse",
+     "activeComp": 0,
+     "activeTake": 0,
+     "compExpanded": true,
+     "comps": [
+      {
+       "name": "Comp A",
+       "comp": [
+        {
+         "fromSec": 17.77777777777778,
+         "toSec": 20.444444444444443,
+         "take": 0
+        },
+        {
+         "fromSec": 20.444444444444443,
+         "toSec": 24.222222222222225,
+         "take": 2
+        },
+        {
+         "fromSec": 24.222222222222225,
+         "toSec": 26.666666666666668,
+         "take": 1
+        },
+        {
+         "fromSec": 26.666666666666668,
+         "toSec": 30.88888888888889,
+         "take": 0
+        },
+        {
+         "fromSec": 30.88888888888889,
+         "toSec": 33.333333333333336,
+         "take": 3
+        },
+        {
+         "fromSec": 33.333333333333336,
+         "toSec": 35.55555555555556,
+         "take": 2
+        }
+       ],
+       "xfadeSec": 0.02
+      },
+      {
+       "name": "Comp B",
+       "comp": [
+        {
+         "fromSec": 17.77777777777778,
+         "toSec": 26.666666666666668,
+         "take": 0
+        },
+        {
+         "fromSec": 26.666666666666668,
+         "toSec": 35.55555555555556,
+         "take": 2
+        }
+       ],
+       "xfadeSec": 0.02
+      }
+     ],
+     "fadeInCurve": 1,
+     "fadeInSec": 0.02,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.05,
+     "gain": 1.0,
+     "loopLengthSec": 17.77777777777778,
+     "startSec": 17.77777777777778,
+     "takeRowH": 0,
+     "takes": [
+      "43a1069617b768781e331eed15ff355b",
+      "093f85d14ab1016ce9eb979bd57c6140",
+      "bbed9419948e8b3573cdaa085b4e241d",
+      "0785b89e01c32149562e2c56acee0cfb"
+     ]
+    }
+   },
+   {
+    "id": "a4f112e635c8de6013f599747c63fa29",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take1.wav",
+     "muted": false,
+     "name": "Take 1",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 1,
+     "takeLane": 0,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "7d6f8697f490fc43be0be92a95c9778b",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take2.wav",
+     "muted": false,
+     "name": "Take 2",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 0,
+     "takeLane": 1,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "519dc47c8b5af321201be10c64135548",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take3.wav",
+     "muted": false,
+     "name": "Take 3",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 1,
+     "takeLane": 2,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "1384b9cd4656c0cbe22347031e825d3c",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-verse-take4.wav",
+     "muted": false,
+     "name": "Take 4",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 0.0,
+     "rating": 0,
+     "takeLane": 3,
+     "takeSlideSec": 0.0,
+     "takeTrimLSec": 0.0,
+     "takeTrimRSec": 0.0
+    }
+   },
+   {
+    "id": "703c3e541cceb3716ebc559daa59d208",
+    "type": "CompGroup",
+    "props": {
+     "name": "Verse",
+     "activeComp": 0,
+     "activeTake": 0,
+     "compExpanded": false,
+     "comps": [
+      {
+       "name": "Comp A",
+       "comp": [
+        {
+         "fromSec": 53.333333333333336,
+         "toSec": 59.77777777777778,
+         "take": 2
+        },
+        {
+         "fromSec": 59.77777777777778,
+         "toSec": 64.88888888888889,
+         "take": 0
+        },
+        {
+         "fromSec": 64.88888888888889,
+         "toSec": 71.11111111111111,
+         "take": 2
+        }
+       ],
+       "xfadeSec": 0.02
+      },
+      {
+       "name": "Comp B",
+       "comp": [
+        {
+         "fromSec": 53.333333333333336,
+         "toSec": 62.22222222222223,
+         "take": 0
+        },
+        {
+         "fromSec": 62.22222222222223,
+         "toSec": 71.11111111111111,
+         "take": 2
+        }
+       ],
+       "xfadeSec": 0.02
+      }
+     ],
+     "fadeInCurve": 1,
+     "fadeInSec": 0.02,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.05,
+     "gain": 1.0,
+     "loopLengthSec": 17.77777777777778,
+     "startSec": 53.333333333333336,
+     "takeRowH": 0,
+     "takes": [
+      "a4f112e635c8de6013f599747c63fa29",
+      "7d6f8697f490fc43be0be92a95c9778b",
+      "519dc47c8b5af321201be10c64135548",
+      "1384b9cd4656c0cbe22347031e825d3c"
+     ]
+    }
+   },
+   {
+    "id": "403cd74fe8a4a06787092d97e31ed1aa",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "eq",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.b10byp": 0.0,
+     "param.b10dsc": 0.0,
+     "param.b10dyn": 0.0,
+     "param.b10freq": 200.0,
+     "param.b10gain": 0.0,
+     "param.b10on": 0.0,
+     "param.b10q": 1.0,
+     "param.b10solo": 0.0,
+     "param.b10type": 1.0,
+     "param.b11byp": 0.0,
+     "param.b11dsc": 0.0,
+     "param.b11dyn": 0.0,
+     "param.b11freq": 800.0,
+     "param.b11gain": 0.0,
+     "param.b11on": 0.0,
+     "param.b11q": 1.0,
+     "param.b11solo": 0.0,
+     "param.b11type": 1.0,
+     "param.b12byp": 0.0,
+     "param.b12dsc": 0.0,
+     "param.b12dyn": 0.0,
+     "param.b12freq": 2000.0,
+     "param.b12gain": 0.0,
+     "param.b12on": 0.0,
+     "param.b12q": 1.0,
+     "param.b12solo": 0.0,
+     "param.b12type": 1.0,
+     "param.b13byp": 0.0,
+     "param.b13dsc": 0.0,
+     "param.b13dyn": 0.0,
+     "param.b13freq": 4000.0,
+     "param.b13gain": 0.0,
+     "param.b13on": 0.0,
+     "param.b13q": 1.0,
+     "param.b13solo": 0.0,
+     "param.b13type": 1.0,
+     "param.b14byp": 0.0,
+     "param.b14dsc": 0.0,
+     "param.b14dyn": 0.0,
+     "param.b14freq": 6500.0,
+     "param.b14gain": 0.0,
+     "param.b14on": 0.0,
+     "param.b14q": 1.0,
+     "param.b14solo": 0.0,
+     "param.b14type": 1.0,
+     "param.b15byp": 0.0,
+     "param.b15dsc": 0.0,
+     "param.b15dyn": 0.0,
+     "param.b15freq": 10000.0,
+     "param.b15gain": 0.0,
+     "param.b15on": 0.0,
+     "param.b15q": 1.0,
+     "param.b15solo": 0.0,
+     "param.b15type": 1.0,
+     "param.b16byp": 0.0,
+     "param.b16dsc": 0.0,
+     "param.b16dyn": 0.0,
+     "param.b16freq": 16000.0,
+     "param.b16gain": 0.0,
+     "param.b16on": 0.0,
+     "param.b16q": 1.0,
+     "param.b16solo": 0.0,
+     "param.b16type": 1.0,
+     "param.b1byp": 0.0,
+     "param.b1dsc": 0.0,
+     "param.b1dyn": 0.0,
+     "param.b1freq": 100.0,
+     "param.b1gain": -2.0,
+     "param.b1on": 1.0,
+     "param.b1q": 0.7,
+     "param.b1solo": 0.0,
+     "param.b1type": 0.0,
+     "param.b2byp": 0.0,
+     "param.b2dsc": 0.0,
+     "param.b2dyn": 0.0,
+     "param.b2freq": 500.0,
+     "param.b2gain": 0.0,
+     "param.b2on": 1.0,
+     "param.b2q": 1.0,
+     "param.b2solo": 0.0,
+     "param.b2type": 1.0,
+     "param.b3byp": 0.0,
+     "param.b3dsc": 0.0,
+     "param.b3dyn": 0.0,
+     "param.b3freq": 4000.0,
+     "param.b3gain": 4.0,
+     "param.b3on": 1.0,
+     "param.b3q": 1.0,
+     "param.b3solo": 0.0,
+     "param.b3type": 1.0,
+     "param.b4byp": 0.0,
+     "param.b4dsc": 0.0,
+     "param.b4dyn": 0.0,
+     "param.b4freq": 8000.0,
+     "param.b4gain": 0.0,
+     "param.b4on": 1.0,
+     "param.b4q": 0.7,
+     "param.b4solo": 0.0,
+     "param.b4type": 2.0,
+     "param.b5byp": 0.0,
+     "param.b5dsc": 0.0,
+     "param.b5dyn": 0.0,
+     "param.b5freq": 60.0,
+     "param.b5gain": 0.0,
+     "param.b5on": 0.0,
+     "param.b5q": 1.0,
+     "param.b5solo": 0.0,
+     "param.b5type": 1.0,
+     "param.b6byp": 0.0,
+     "param.b6dsc": 0.0,
+     "param.b6dyn": 0.0,
+     "param.b6freq": 1500.0,
+     "param.b6gain": 0.0,
+     "param.b6on": 0.0,
+     "param.b6q": 1.0,
+     "param.b6solo": 0.0,
+     "param.b6type": 1.0,
+     "param.b7byp": 0.0,
+     "param.b7dsc": 0.0,
+     "param.b7dyn": 0.0,
+     "param.b7freq": 5000.0,
+     "param.b7gain": 0.0,
+     "param.b7on": 0.0,
+     "param.b7q": 1.0,
+     "param.b7solo": 0.0,
+     "param.b7type": 1.0,
+     "param.b8byp": 0.0,
+     "param.b8dsc": 0.0,
+     "param.b8dyn": 0.0,
+     "param.b8freq": 12000.0,
+     "param.b8gain": 0.0,
+     "param.b8on": 0.0,
+     "param.b8q": 1.0,
+     "param.b8solo": 0.0,
+     "param.b8type": 1.0,
+     "param.b9byp": 0.0,
+     "param.b9dsc": 0.0,
+     "param.b9dyn": 0.0,
+     "param.b9freq": 40.0,
+     "param.b9gain": 0.0,
+     "param.b9on": 0.0,
+     "param.b9q": 1.0,
+     "param.b9solo": 0.0,
+     "param.b9type": 1.0,
+     "presetName": "Vocal Presence"
+    }
+   },
+   {
+    "id": "b3613be8f0f8387d8716984f18cecf10",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 5.0,
+     "param.knee": 10.0,
+     "param.makeup": 3.0,
+     "param.ratio": 3.0,
+     "param.release": 80.0,
+     "param.threshold": -20.0,
+     "presetName": "Vocal Smooth"
+    }
+   },
+   {
+    "id": "5e519f81c5bd4486adad7a9d5fcd1af9",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "saturation",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.bias": 0.35,
+     "param.character": 1.0,
+     "param.drive": 12.0,
+     "param.mix": 0.4,
+     "param.os": 2.0,
+     "param.output": 0.0,
+     "presetName": "Vocal Thicken"
+    }
+   },
+   {
+    "id": "a9b3ed9b4ba81e31734e2f14c1dff107",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "403cd74fe8a4a06787092d97e31ed1aa",
+      "b3613be8f0f8387d8716984f18cecf10",
+      "5e519f81c5bd4486adad7a9d5fcd1af9"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "403cd74fe8a4a06787092d97e31ed1aa"
+       },
+       {
+        "k": 0,
+        "d": "b3613be8f0f8387d8716984f18cecf10"
+       },
+       {
+        "k": 0,
+        "d": "5e519f81c5bd4486adad7a9d5fcd1af9"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "f1b862d2a771ae15ab82ef46ad06f17d",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "2eea9771503c14af0b869300dd771fce",
+      "cc848ca9ba9dacdc174907806c5d1484"
+     ],
+     "compGroups": [
+      "61326cc06fac33a854db317f55b59469",
+      "703c3e541cceb3716ebc559daa59d208"
+     ],
+     "fxTrees": [
+      "a9b3ed9b4ba81e31734e2f14c1dff107"
+     ],
+     "gain": 0.62,
+     "heightPx": 72,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Lead Vox",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [
+      {
+       "target": "216363698b529b4a97b750923ceb3ffd",
+       "gain": 0.34,
+       "pan": 0.0,
+       "tap": 0,
+       "mute": false,
+       "phase": false
+      },
+      {
+       "target": "795b929e9a9a80fdea7b5bf55eb561a4",
+       "gain": 0.22,
+       "pan": 0.0,
+       "tap": 0,
+       "mute": false,
+       "phase": false
+      }
+     ],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2723697
+    }
+   },
+   {
+    "id": "1b6f390f43fdd202d13ddea2ce599ed6",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-double.wav",
+     "muted": false,
+     "name": "Double",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 35.55555555555556
+    }
+   },
+   {
+    "id": "56a9ed2cf6197c0ef1c76b60c1129341",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 17.77777777777778,
+     "loopEnabled": false,
+     "media": "vox-double.wav",
+     "muted": false,
+     "name": "Double",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 71.11111111111111
+    }
+   },
+   {
+    "id": "8692ff2f894242ab90e87a7fac3e433a",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "doubler",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.dubs": 1.0,
+     "param.tightness": 0.6,
+     "param.effect": 0.55,
+     "param.dry": 1.0,
+     "param.lock": 1.0,
+     "param.damp": 0.25,
+     "param.pan1": 1.0,
+     "param.pan2": -1.0,
+     "param.pan3": 0.45,
+     "param.drypan": 0.0,
+     "presetName": "Two Guitars"
+    }
+   },
+   {
+    "id": "82390bbc7e6ef79daab8cd321d00f847",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "8692ff2f894242ab90e87a7fac3e433a"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "8692ff2f894242ab90e87a7fac3e433a"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "4b5f5910b7d4f68f0f3ce8a55a270308",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "1b6f390f43fdd202d13ddea2ce599ed6",
+      "56a9ed2cf6197c0ef1c76b60c1129341"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "82390bbc7e6ef79daab8cd321d00f847"
+     ],
+     "gain": 0.3,
+     "heightPx": 50,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Vox Double",
+     "pan": -0.18,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [
+      {
+       "target": "216363698b529b4a97b750923ceb3ffd",
+       "gain": 0.3,
+       "pan": 0.0,
+       "tap": 0,
+       "mute": false,
+       "phase": false
+      }
+     ],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -2723697
+    }
+   },
+   {
+    "id": "be04f89190ff072eba574270adb50c85",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 8.88888888888889,
+     "loopEnabled": false,
+     "media": "riser.wav",
+     "muted": false,
+     "name": "Riser",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 26.666666666666668
+    }
+   },
+   {
+    "id": "baee5a34a54a7c2aa55566e72e963a3a",
+    "type": "AudioClip",
+    "props": {
+     "colour": 0,
+     "fadeInCurve": 1,
+     "fadeInSec": 0.0,
+     "fadeInXfade": false,
+     "fadeOutCurve": 1,
+     "fadeOutSec": 0.01,
+     "fadeOutXfade": false,
+     "gain": 1.0,
+     "lengthSec": 8.88888888888889,
+     "loopEnabled": false,
+     "media": "riser.wav",
+     "muted": false,
+     "name": "Riser",
+     "offsetSec": 0.0,
+     "phaseInvert": false,
+     "reversed": false,
+     "startSec": 62.22222222222223
+    }
+   },
+   {
+    "id": "5eeb653c2dd9c98d26486107a181a49d",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0
+    }
+   },
+   {
+    "id": "7448ed24a7c66a0deb83fa10e3d1bf77",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [
+      "be04f89190ff072eba574270adb50c85",
+      "baee5a34a54a7c2aa55566e72e963a3a"
+     ],
+     "compGroups": [],
+     "fxTrees": [
+      "5eeb653c2dd9c98d26486107a181a49d"
+     ],
+     "gain": 0.22,
+     "heightPx": 46,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Riser",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -7695461
+    }
+   },
+   {
+    "id": "8f4dd469ee8d55641bb4085e1f85807e",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "plate",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.predelay": 20.0,
+     "param.size": 1.0,
+     "param.decay": 1.8,
+     "param.diffusion": 1.0,
+     "param.bandwidth": 8000.0,
+     "param.damping": 5500.0,
+     "param.moddepth": 0.5,
+     "param.modrate": 1.0,
+     "param.width": 1.0,
+     "param.mix": 0.28,
+     "presetName": "Vocal Plate"
+    }
+   },
+   {
+    "id": "a51d425754df24ecebba3c732431c216",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "8f4dd469ee8d55641bb4085e1f85807e"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "8f4dd469ee8d55641bb4085e1f85807e"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "216363698b529b4a97b750923ceb3ffd",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "a51d425754df24ecebba3c732431c216"
+     ],
+     "gain": 0.8,
+     "heightPx": 46,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Plate",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -10777105
+    }
+   },
+   {
+    "id": "6b8e21f298f15b0fa64b747bb8713476",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "delay",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.div": 3.0,
+     "param.feedback": 0.5,
+     "param.mix": 0.35,
+     "param.mode": 1.0,
+     "param.offset": 0.0,
+     "param.sync": 1.0,
+     "presetName": "Ping-Pong 1/8"
+    }
+   },
+   {
+    "id": "2fd8dee2a5c1b2044cf1e9c08e0f7cf9",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "filter",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false
+    }
+   },
+   {
+    "id": "c83f02494ffc3f007b7cc345752c1460",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "6b8e21f298f15b0fa64b747bb8713476",
+      "2fd8dee2a5c1b2044cf1e9c08e0f7cf9"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "6b8e21f298f15b0fa64b747bb8713476"
+       },
+       {
+        "k": 0,
+        "d": "2fd8dee2a5c1b2044cf1e9c08e0f7cf9"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "795b929e9a9a80fdea7b5bf55eb561a4",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "c83f02494ffc3f007b7cc345752c1460"
+     ],
+     "gain": 0.7,
+     "heightPx": 46,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Echo",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0,
+     "colour": -10777105
+    }
+   },
+   {
+    "id": "1b7ff031118f8689b4997e642d2751e6",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "eq",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.b10byp": 0.0,
+     "param.b10dsc": 0.0,
+     "param.b10dyn": 0.0,
+     "param.b10freq": 200.0,
+     "param.b10gain": 0.0,
+     "param.b10on": 0.0,
+     "param.b10q": 1.0,
+     "param.b10solo": 0.0,
+     "param.b10type": 1.0,
+     "param.b11byp": 0.0,
+     "param.b11dsc": 0.0,
+     "param.b11dyn": 0.0,
+     "param.b11freq": 800.0,
+     "param.b11gain": 0.0,
+     "param.b11on": 0.0,
+     "param.b11q": 1.0,
+     "param.b11solo": 0.0,
+     "param.b11type": 1.0,
+     "param.b12byp": 0.0,
+     "param.b12dsc": 0.0,
+     "param.b12dyn": 0.0,
+     "param.b12freq": 2000.0,
+     "param.b12gain": 0.0,
+     "param.b12on": 0.0,
+     "param.b12q": 1.0,
+     "param.b12solo": 0.0,
+     "param.b12type": 1.0,
+     "param.b13byp": 0.0,
+     "param.b13dsc": 0.0,
+     "param.b13dyn": 0.0,
+     "param.b13freq": 4000.0,
+     "param.b13gain": 0.0,
+     "param.b13on": 0.0,
+     "param.b13q": 1.0,
+     "param.b13solo": 0.0,
+     "param.b13type": 1.0,
+     "param.b14byp": 0.0,
+     "param.b14dsc": 0.0,
+     "param.b14dyn": 0.0,
+     "param.b14freq": 6500.0,
+     "param.b14gain": 0.0,
+     "param.b14on": 0.0,
+     "param.b14q": 1.0,
+     "param.b14solo": 0.0,
+     "param.b14type": 1.0,
+     "param.b15byp": 0.0,
+     "param.b15dsc": 0.0,
+     "param.b15dyn": 0.0,
+     "param.b15freq": 10000.0,
+     "param.b15gain": 0.0,
+     "param.b15on": 0.0,
+     "param.b15q": 1.0,
+     "param.b15solo": 0.0,
+     "param.b15type": 1.0,
+     "param.b16byp": 0.0,
+     "param.b16dsc": 0.0,
+     "param.b16dyn": 0.0,
+     "param.b16freq": 16000.0,
+     "param.b16gain": 0.0,
+     "param.b16on": 0.0,
+     "param.b16q": 1.0,
+     "param.b16solo": 0.0,
+     "param.b16type": 1.0,
+     "param.b1byp": 0.0,
+     "param.b1dsc": 0.0,
+     "param.b1dyn": 0.0,
+     "param.b1freq": 100.0,
+     "param.b1gain": 1.0,
+     "param.b1on": 1.0,
+     "param.b1q": 0.7,
+     "param.b1solo": 0.0,
+     "param.b1type": 0.0,
+     "param.b2byp": 0.0,
+     "param.b2dsc": 0.0,
+     "param.b2dyn": 0.0,
+     "param.b2freq": 500.0,
+     "param.b2gain": 0.0,
+     "param.b2on": 1.0,
+     "param.b2q": 1.0,
+     "param.b2solo": 0.0,
+     "param.b2type": 1.0,
+     "param.b3byp": 0.0,
+     "param.b3dsc": 0.0,
+     "param.b3dyn": 0.0,
+     "param.b3freq": 3000.0,
+     "param.b3gain": 2.0,
+     "param.b3on": 1.0,
+     "param.b3q": 1.0,
+     "param.b3solo": 0.0,
+     "param.b3type": 1.0,
+     "param.b4byp": 0.0,
+     "param.b4dsc": 0.0,
+     "param.b4dyn": 0.0,
+     "param.b4freq": 8000.0,
+     "param.b4gain": 3.0,
+     "param.b4on": 1.0,
+     "param.b4q": 0.7,
+     "param.b4solo": 0.0,
+     "param.b4type": 2.0,
+     "param.b5byp": 0.0,
+     "param.b5dsc": 0.0,
+     "param.b5dyn": 0.0,
+     "param.b5freq": 60.0,
+     "param.b5gain": 0.0,
+     "param.b5on": 0.0,
+     "param.b5q": 1.0,
+     "param.b5solo": 0.0,
+     "param.b5type": 1.0,
+     "param.b6byp": 0.0,
+     "param.b6dsc": 0.0,
+     "param.b6dyn": 0.0,
+     "param.b6freq": 1500.0,
+     "param.b6gain": 0.0,
+     "param.b6on": 0.0,
+     "param.b6q": 1.0,
+     "param.b6solo": 0.0,
+     "param.b6type": 1.0,
+     "param.b7byp": 0.0,
+     "param.b7dsc": 0.0,
+     "param.b7dyn": 0.0,
+     "param.b7freq": 5000.0,
+     "param.b7gain": 0.0,
+     "param.b7on": 0.0,
+     "param.b7q": 1.0,
+     "param.b7solo": 0.0,
+     "param.b7type": 1.0,
+     "param.b8byp": 0.0,
+     "param.b8dsc": 0.0,
+     "param.b8dyn": 0.0,
+     "param.b8freq": 12000.0,
+     "param.b8gain": 0.0,
+     "param.b8on": 0.0,
+     "param.b8q": 1.0,
+     "param.b8solo": 0.0,
+     "param.b8type": 1.0,
+     "param.b9byp": 0.0,
+     "param.b9dsc": 0.0,
+     "param.b9dyn": 0.0,
+     "param.b9freq": 40.0,
+     "param.b9gain": 0.0,
+     "param.b9on": 0.0,
+     "param.b9q": 1.0,
+     "param.b9solo": 0.0,
+     "param.b9type": 1.0,
+     "presetName": "Bright Mix"
+    }
+   },
+   {
+    "id": "8dc142afc125a1552e658af6b740fdcb",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "compressor",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.attack": 50.0,
+     "param.knee": 14.0,
+     "param.makeup": 1.0,
+     "param.ratio": 2.0,
+     "param.release": 200.0,
+     "param.scfreq": 120.0,
+     "param.threshold": -10.0,
+     "presetName": "Bus Master"
+    }
+   },
+   {
+    "id": "64508f66bd58f66f936b6c238b0ae742",
+    "type": "Device",
+    "props": {
+     "bypass": false,
+     "deviceId": "limiter",
+     "dryMute": false,
+     "mix": 1.0,
+     "muted": false,
+     "soloed": false,
+     "param.ceiling": -0.3,
+     "param.input": 0.0,
+     "param.release": 60.0,
+     "param.look": 2.0,
+     "param.link": 1.0,
+     "presetName": "Safety Ceiling"
+    }
+   },
+   {
+    "id": "4555fa53440e7cf7199012f45bf5fef1",
+    "type": "FxTree",
+    "props": {
+     "enabled": true,
+     "fx": [
+      "1b7ff031118f8689b4997e642d2751e6",
+      "8dc142afc125a1552e658af6b740fdcb",
+      "64508f66bd58f66f936b6c238b0ae742"
+     ],
+     "tap": 0,
+     "wet": 1.0,
+     "return": 0,
+     "fxTree": {
+      "k": 1,
+      "c": [
+       {
+        "k": 0,
+        "d": "1b7ff031118f8689b4997e642d2751e6"
+       },
+       {
+        "k": 0,
+        "d": "8dc142afc125a1552e658af6b740fdcb"
+       },
+       {
+        "k": 0,
+        "d": "64508f66bd58f66f936b6c238b0ae742"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "22f33960df5ecb290db0653a62252bde",
+    "type": "Track",
+    "props": {
+     "armed": false,
+     "clips": [],
+     "compGroups": [],
+     "fxTrees": [
+      "4555fa53440e7cf7199012f45bf5fef1"
+     ],
+     "gain": 1.0,
+     "heightPx": 70,
+     "hwSends": [],
+     "inputBus": "(none)",
+     "isMaster": true,
+     "masterSend": false,
+     "midiInput": "(none)",
+     "monitoring": false,
+     "muted": false,
+     "name": "Master",
+     "pan": 0.0,
+     "parent": "",
+     "phaseInvert": false,
+     "sends": [],
+     "soloSafe": false,
+     "soloed": false,
+     "width": 1.0
+    }
+   },
+   {
+    "id": "4571d2ec8134cad07a8c04740ac7c665",
+    "type": "Root",
+    "props": {
+     "compXfadeCurve": 1,
+     "compXfadeMs": 10.0,
+     "gridBeatOffset": 0.0,
+     "inputBusLayout": [],
+     "markers": [
+      {
+       "startSec": 0.0,
+       "lengthSec": 17.77777777777778,
+       "name": "Intro",
+       "colour": -7695461
+      },
+      {
+       "startSec": 17.77777777777778,
+       "lengthSec": 17.77777777777778,
+       "name": "Verse 1",
+       "colour": -12335714
+      },
+      {
+       "startSec": 35.55555555555556,
+       "lengthSec": 17.77777777777778,
+       "name": "Chorus",
+       "colour": -1656832
+      },
+      {
+       "startSec": 53.333333333333336,
+       "lengthSec": 17.77777777777778,
+       "name": "Verse 2",
+       "colour": -12335714
+      },
+      {
+       "startSec": 71.11111111111111,
+       "lengthSec": 17.77777777777778,
+       "name": "Chorus",
+       "colour": -1656832
+      },
+      {
+       "startSec": 88.88888888888889,
+       "lengthSec": 8.88888888888889,
+       "name": "Outro",
+       "colour": -7695461
+      }
+     ],
+     "masterOutputBus": "",
+     "meterPoints": [
+      {
+       "bar": 0,
+       "num": 4,
+       "den": 4
+      }
+     ],
+     "name": "Night Signal",
+     "outputBusLayout": [],
+     "panLaw": 1,
+     "recordBitDepth": 24,
+     "sampleRate": 48000.0,
+     "tempo": 108.0,
+     "tempoPoints": [
+      {
+       "beat": 0.0,
+       "bpm": 108.0,
+       "ramp": false
+      }
+     ],
+     "tracks": [
+      "22f33960df5ecb290db0653a62252bde",
+      "8a7d43b578633074b7970386fee29476",
+      "984181177906159644f9794cdd933160",
+      "c76abf436fa84dcaac0ae4e2f729b4c8",
+      "b2d87d5e29c0e596b2109307abd8952c",
+      "110d7c25ccf3d0b35815a3d516a91f39",
+      "1badb4f513b45a3901da01354f468977",
+      "b09258ce27fca832436c6d2a9c4792da",
+      "509bbd4d947899a4fcc9e97f6a4b3989",
+      "f47076520f81f60c96e1689405adc011",
+      "1ad8df8e608d9499c98c9e514ce74654",
+      "fe2773247b366e94071bf2f08e9f7f9d",
+      "2b72143f41483337ef0bfa78e656abc1",
+      "f1b862d2a771ae15ab82ef46ad06f17d",
+      "4b5f5910b7d4f68f0f3ce8a55a270308",
+      "7448ed24a7c66a0deb83fa10e3d1bf77",
+      "216363698b529b4a97b750923ceb3ffd",
+      "795b929e9a9a80fdea7b5bf55eb561a4"
+     ]
+    }
+   }
+  ]
+ }
+}

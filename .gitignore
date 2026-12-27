@@ -1,0 +1,5 @@
+dist/
+.DS_Store
+
+# Claude Code: per-user local files
+.claude/

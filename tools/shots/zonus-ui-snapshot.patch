@@ -1,0 +1,20 @@
+diff --git a/crates/zonus-ui-wgpu/src/snapshot.rs b/crates/zonus-ui-wgpu/src/snapshot.rs
+index 74837fc..e0300bd 100644
+--- a/crates/zonus-ui-wgpu/src/snapshot.rs
++++ b/crates/zonus-ui-wgpu/src/snapshot.rs
+@@ -28,7 +28,14 @@ impl Snapshot {
+         now: std::time::Instant,
+         background: u32,
+     ) -> Self {
+-        Self::take_with(gpu, ui, key, now, background, &mut Surfaces::new())
++        let shot = Self::take_with(gpu, ui, key, now, background, &mut Surfaces::new());
++        if let Some(dir) = std::env::var_os("ZONUS_ALL_SNAPSHOTS") {
++            static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++            let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++            let t = std::thread::current().name().unwrap_or("x").replace("::", ".");
++            let _ = shot.write_ppm(&Path::new(&dir).join(format!("{t}-{n}.ppm")));
++        }
++        shot
+     }
+ 
+     /// `take`, with the painters of the surfaces the window shows.

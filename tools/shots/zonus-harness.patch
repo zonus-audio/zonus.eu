@@ -1,0 +1,112 @@
+diff --git a/rs/crates/zonus/src/gui_tests.rs b/rs/crates/zonus/src/gui_tests.rs
+index 8a7a28cc..9828e070 100644
+--- a/rs/crates/zonus/src/gui_tests.rs
++++ b/rs/crates/zonus/src/gui_tests.rs
+@@ -541,3 +541,5 @@ mod native_package;
+ 
+ #[path = "gui_tests_agent.rs"]
+ mod agent;
++#[path = "gui_tests_site.rs"]
++mod site;
+diff --git a/rs/crates/zonus/src/gui_tests_site.rs b/rs/crates/zonus/src/gui_tests_site.rs
+new file mode 100644
+index 00000000..6e2c0e9b
+--- /dev/null
++++ b/rs/crates/zonus/src/gui_tests_site.rs
+@@ -0,0 +1,96 @@
++//! Website pictures: ZONUS_SITE_SHOT names a file of key=value lines.
++use super::rig::speakers;
++use super::*;
++use std::time::Instant;
++
++#[test]
++fn site_shot() {
++    let Some(path) = std::env::var_os("ZONUS_SITE_SHOT") else { return };
++    let text = std::fs::read_to_string(path).unwrap();
++    let get = |k: &str| {
++        text.lines()
++            .find_map(|l| l.strip_prefix(&format!("{k}=")).map(str::to_string))
++    };
++    let num = |k: &str| get(k).map(|v| v.parse::<f64>().unwrap());
++    let settings = PathBuf::from(get("settings").unwrap());
++    let mut f = Fixture::with_model(ShellModel::load(Some(&settings)));
++    f.app.audio.use_device_bundle(Path::new(&get("bundle").unwrap())).unwrap();
++    let project = PathBuf::from(get("project").unwrap());
++    std::fs::create_dir_all(project.join("peaks")).unwrap();
++    for e in std::fs::read_dir(project.join("media")).unwrap().flatten() {
++        let wfc = project.join("peaks").join(e.path().with_extension("wfc").file_name().unwrap());
++        if wfc.exists() { continue; }
++        let b = std::fs::read(e.path()).unwrap();
++        // The song script writes canonical 44-byte-header 16-bit PCM.
++        let ch = b[22] as usize;
++        let mut x = vec![Vec::new(); ch];
++        for (i, v) in b[44..].chunks_exact(2).enumerate() {
++            x[i % ch].push(i16::from_le_bytes([v[0], v[1]]) as f32 / 32768.0);
++        }
++        let mut w = zonus_media::peaks::WaveformPeaks::default();
++        w.build(&x);
++        std::fs::write(wfc, w.to_bytes()).unwrap();
++    }
++    f.with(|a, _| a.open_path(&project)).unwrap();
++    let win = f.app.main_window().unwrap();
++    f.h.ui.resize_window(win, Size::new(num("w").unwrap() as f32, num("h").unwrap() as f32), 2.0);
++    f.deliver();
++    f.deliver();
++    let named = |f: &Fixture, name: &str| {
++        let g = f.app.session.project.graph();
++        f.app.session.project.tracks().into_iter()
++            .find(|t| g.get_box(*t).unwrap().get(zonus_model::schema::key::NAME).to_juce_string() == name)
++    };
++    if let Some(t) = get("track") {
++        let id = named(&f, &t).expect("track");
++        f.app.view.select_track(Some(id));
++    }
++    if let Some(t) = get("clip_of") {
++        let id = named(&f, &t).expect("track");
++        let n = num("clip_index").unwrap_or(0.0) as usize;
++        let p = &f.app.session.project;
++        let ids = if get("midi").is_some() { p.midi_clip_ids(id) } else { p.clip_ids(id) };
++        f.app.view.select_clip(ids[n]);
++    }
++    if let Some(z) = num("zoom") { f.app.view.set_zoom_x(z); }
++    if let Some(z) = num("zoomy") { f.app.view.set_zoom_y(z); }
++    f.with(|a, h| a.refresh_arrangement(h.ui()));
++    for _ in 0..3 { f.deliver(); }
++    for _ in 0..12 {
++        std::thread::sleep(std::time::Duration::from_millis(25));
++        f.with(|a, h| a.idle(h.ui(), Instant::now()));
++        f.deliver();
++    }
++    if let Some(s) = num("play") {
++        let rate = f.app.audio.rate();
++        f.app.audio.transport().set_position((s * rate) as i64);
++        f.command(commands::TRANSPORT_PLAY_STOP);
++        for _ in 0..num("blocks").unwrap_or(150.0) as usize {
++            f.backend.pump(&speakers(), 2);
++            f.with(|a, h| a.idle(h.ui(), Instant::now()));
++            f.deliver();
++        }
++        let _ = f.backend.take_output(&speakers(), 0);
++    }
++    if num("scrollx").is_some() || num("scrolly").is_some() {
++        let (x, y) = (num("scrollx").unwrap_or(0.0), num("scrolly").unwrap_or(0.0));
++        let ZonusApp { arrangement, view, .. } = &mut f.app;
++        arrangement.scroll_to(view, x, y);
++    }
++    f.with(|a, h| a.refresh_arrangement(h.ui()));
++    for _ in 0..3 {
++        f.with(|a, h| a.idle(h.ui(), Instant::now()));
++        f.deliver();
++    }
++    if let Some(cc) = num("lane_cc") {
++        // The lane picker's "All Controllers" ids start at 0xF500_0000 + 1000.
++        let id = 0xF500_0000 + 1000 + cc as u32;
++        f.with(|a, h| a.piano_roll_event(h.ui(), zonus_app_ui::piano_roll_view::RollAction::Menu(id)));
++        for _ in 0..3 { f.deliver(); }
++    }
++    let gpu = zonus_ui_wgpu::Gpu::headless().expect("a GPU");
++    let now = f.h.now();
++    let bg = f.h.ui.theme().window_background();
++    let shot = zonus_ui_wgpu::Snapshot::take(&gpu, &mut f.h.ui, win, now, bg);
++    shot.write_ppm(Path::new(&get("out").unwrap())).unwrap();
++}
