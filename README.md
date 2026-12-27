@@ -42,6 +42,7 @@ A version with 100 downloads or more shows their number, in total and by system,
 - The ground is sand, `#efe7da`, close to that of Zonus's icon. Orange is only an accent: the arc, the heart of the waves, the play button.
 - One piece of music drives the drawings. The wave is the real loudness of the audio example in three bands; the road shows its real notes and follows the player. Before it is played, a silent clock runs them.
 - On the home page the wave bends into the knob of the icon as the page scrolls, and the knob opens onto the Zonus window. The four workflows are cards in muted colours. The other pages get only a thin wave in the header, so that reading stays calm.
+- Behind the headline of the home page the Zonus window flies in from far away and stays there, tilted and faint, so that the text keeps its contrast. Phones get the small `session-far` picture, the whole window at 900 px.
 - The waves grow under the pointer or a finger.
 - **Pause the animation** stops everything that moves by itself, on every page; the choice is kept in local storage. With reduced motion set in the system nothing moves by itself and the home page is laid out without pinned parts. Screens lower than 600 px get the same layout.
 - The site loads nothing from other hosts and sets no cookies. The chosen language and the animation switch are kept in local storage.

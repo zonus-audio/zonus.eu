@@ -72,7 +72,7 @@ $$('.flow-wave').forEach((c) => {
 
 // The switch that stops everything which moves by itself
 const switches = $$('.motion');
-const face = () => switches.forEach((b) => { b.textContent = moving ? b.dataset.stop : b.dataset.go; });
+const face = () => { document.documentElement.classList.toggle('still', !moving); switches.forEach((b) => { b.textContent = moving ? b.dataset.stop : b.dataset.go; }); };
 switches.forEach((b) => { b.hidden = false; b.onclick = () => { moving = !moving; store.set('motion', moving ? 'on' : 'off'); face(); kick(); }; });
 face();
 addEventListener('scroll', () => { if (!moving) kick(); }, { passive: true });

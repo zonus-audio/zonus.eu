@@ -30,6 +30,12 @@ const jump = (top) => scrollTo({ top, behavior: 'instant' });
   }));
 }
 
+// The window behind the headline sets off once its picture is there; with the animation paused it just lies in its place.
+{
+  const fly = $('.fly'), go = () => { if (moving) fly.classList.add('in'); };
+  $('img', fly).decode().then(() => { go(); fly.classList.add('here'); switches.forEach((b) => b.addEventListener('click', go)); }, () => {});
+}
+
 // The wave bends into a circle as the page scrolls and becomes the knob of Zonus's icon.
 {
   const c = $('.morph'), L = lens(c, hero); let s = 0;

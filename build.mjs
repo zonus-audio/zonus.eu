@@ -53,12 +53,12 @@ const badge = (t, s) => `<span class="badge ${s}">${esc(t.status[s])}</span>`;
 
 const body = {
   home(t, l) {
-    const h = t.home, ready = latest;
+    const h = t.home, ready = latest, heroSizes = '(max-width:1400px) 94vw, 1320px';
     const show = [['fmsix', 'eq', 'cab', 'rotary', 'loudness', 'compressor', 'resonator', 'plexdelay', 'tonematch', 'surroundpan'], ['delay', 'multiband', 'vocoder', 'plate', 'arp', 'limiter', 'phaser', 'harmoniser', 'rta', 'saturation']];
     const strip = (ids) => `<div class="strip" tabindex="0" role="region" aria-label="${esc(t.nav.devices)}"><div>${ids.map((id) => { const d = devices.find((x) => x.id === id), [w, hh] = size(`img/devices/${id}.webp`); return `<a href="${url(l, 'devices')}#${id}"><img src="/img/devices/${id}.webp" width="${w}" height="${hh}" alt="" loading="lazy"><span>${d.name}</span></a>`; }).join('')}</div></div>`;
-    return `<section class="hero" data-p data-tone="light"><div class="pin"><canvas class="morph" aria-hidden="true"></canvas>
+    return `<section class="hero" data-p data-tone="light"><div class="pin"><div class="fly" aria-hidden="true">${pic('session', '', heroSizes, { mobile: 'session-far', eager: true })}</div><canvas class="morph" aria-hidden="true"></canvas>
 <div class="txt"><div class="wrap"><h1>${h.h1.split(/(?<=\.) /).map((x) => `<span>${esc(x)}</span>`).join(' ')}</h1><div class="intro"><p>${esc(h.lead)}</p><div><p class="acts"><a class="btn" href="${url(l, ready ? 'download' : 'features')}">${esc(ready ? t.nav.download : h.cta)}</a><a class="btn ghost" href="#listen">${esc(h.cta2)}</a></p>${ready ? '' : `<p class="state">${esc(h.state)}</p>`}</div></div></div></div>${motion(t)}
-<div class="iris">${zoom(t, 'session', pic('session', h.heroAlt, '(max-width:1400px) 94vw, 1320px', { mobile: 'session-m', eager: true }))}</div></div></section>
+<div class="iris">${zoom(t, 'session', pic('session', h.heroAlt, heroSizes, { mobile: 'session-m', eager: true }))}</div></div></section>
 <section class="listen" id="listen" data-tone="dark"><div class="wrap"><div class="two"><h2>${esc(h.abH)}</h2><p>${esc(h.abP)}</p></div></div><canvas class="road" aria-hidden="true"></canvas><div class="wrap">
 <div class="player" data-play="${esc(h.play)}" data-pause="${esc(h.pause)}" data-err="${esc(h.abErr)}"><button class="play" type="button" aria-label="${esc(h.play)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 4.5v15l12.5-7.500z"/><path class="p2" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
 <div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="28" step="0.1" value="0" aria-label="${esc(h.seek)}"></div>

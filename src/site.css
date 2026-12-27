@@ -40,6 +40,10 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 /* Home. Without scripts, or with reduced motion, the parts simply follow each other. */
 .hero{position:relative;margin-top:-68px;background:var(--sand)}.pin{position:relative;display:grid;grid-template:auto/minmax(0,1fr)}
 .morph,.txt,.hero .motion{grid-area:1/1/2/2}.morph{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+/* The Zonus window lies behind the headline; it flies in from far away and then floats. */
+.fly{grid-area:1/1/2/2;position:absolute;inset:0;overflow:hidden;perspective:1500px;perspective-origin:50% 40%;pointer-events:none;--w:min(96vw,1800px);--rest:rotateX(48deg) rotateZ(-7deg);--o:.28;--fade:linear-gradient(#0000,#000 45%)}
+.fly img{position:absolute;top:18vh;left:calc(50% - var(--w)/2);width:var(--w);max-width:none;border-radius:14px;opacity:var(--o);transform:var(--rest);-webkit-mask-image:var(--fade);mask-image:var(--fade)}.js .fly:not(.here) img{opacity:0}
+@media (max-width:800px){.fly{--w:190vw;--fade:linear-gradient(#0000,#000 45% 70%,#0000)}.fly img{top:40vh;left:-45vw}}
 .txt{position:relative;padding:clamp(96px,13vh,140px) 0 220px;pointer-events:none}html:not(.js) .txt{padding-bottom:48px}.js .txt{min-height:100svh}.txt a{pointer-events:auto}
 .hero h1{font-size:clamp(42px,min(7.2vw,13vh),144px);font-weight:820;letter-spacing:-.055em;line-height:.92}.hero h1 span{display:block}
 .intro{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:start;justify-content:space-between;margin-top:26px;font-size:18px}.intro>p{max-width:40ch;font-weight:500}.state{font-size:15px;margin-top:12px}
@@ -48,7 +52,11 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 .zoom{display:block;width:100%;padding:0;border:0;background:var(--app);border-radius:var(--r);overflow:hidden;cursor:zoom-in}.zoom img{width:100%}
 @media (prefers-reduced-motion:no-preference) and (min-height:600px){
 .js .hero{height:360vh}.js .pin{position:sticky;top:0;height:100svh;overflow:hidden;grid-template-rows:100svh}
-.js .txt{padding-bottom:0;min-height:0;opacity:calc(1 - var(--s,0)*7);transform:translateY(calc(var(--s,0)*-60vh))}.js .left .txt a{pointer-events:none}.js .left .motion{opacity:0;pointer-events:none}
+.js .txt{padding-bottom:0;min-height:0;opacity:calc(1 - var(--s,0)*7);transform:translateY(calc(var(--s,0)*-60vh))}.js .left .txt a{pointer-events:none}
+.js .fly{opacity:calc(1 - var(--s,0)*5)}.fly.in img{animation:fly 2.6s cubic-bezier(.12,.75,.2,1) both,float 11s 2.6s ease-in-out infinite alternate}.still .fly img,.left .fly img{animation-play-state:running,paused}
+@keyframes fly{from{transform:translate3d(38vw,-34vh,-5200px) rotateX(50deg) rotateY(-64deg) rotateZ(24deg);opacity:0}35%{opacity:calc(var(--o)*.7)}to{transform:var(--rest);opacity:var(--o)}}
+@keyframes float{from{transform:var(--rest)}to{transform:translate3d(0,-14px,40px) var(--rest) rotateY(3deg)}}
+.js .left .motion{opacity:0;pointer-events:none}
 .js .iris{position:absolute;inset:0;padding:68px 0 0;clip-path:circle(calc(max(0,var(--s,0) - .6)*330vmax) at 50% 53%);pointer-events:none}.js .open .iris{pointer-events:auto}
 .js .iris .zoom{transform:scale(calc(1.45 - min(1,max(0,var(--s,0) - .6)*3)*.45))}}
 
