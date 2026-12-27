@@ -25,6 +25,12 @@ const served = {
 const asset = (p) => `/${p}?v=${createHash('sha256').update(served[p]).digest('hex').slice(0, 8)}`;
 // What the download buttons offer: the newest stable version, or the newest beta while there is none.
 const latest = releases.find((r) => r.channel === 'stable') ?? releases.find((r) => r.channel === 'beta');
+// The downloads of these versions, by system, without the source archives. Shown from this many on.
+const downloadsFrom = 100;
+const downloads = (rs) => {
+  const by = ['macos', 'linux', 'windows'].map((s) => [s, rs.flatMap((r) => r.files).filter((f) => f.system === s).reduce((n, f) => n + (f.downloads ?? 0), 0)]);
+  return { by: by.filter(([, n]) => n), total: by.reduce((n, [, x]) => n + x, 0) };
+};
 const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 // The languages must say the same things.
@@ -104,9 +110,11 @@ ${Object.entries(areas).map(([k, v]) => `<section class="area" id="area-${k}"><h
     const files = (r, s) => r.files.filter((f) => f.system === s);
     const mb = (n) => `${Math.max(1, Math.round(n / 1e6))} MB`;
     const get = (s) => (latest ? files(latest, s).map((f) => `<p class="get"><a class="btn" href="${f.url}">${esc(p.get)}</a><span>${esc(latest.version)}, ${mb(f.size)}</span></p>`).join('') : '');
-    const row = (r) => `<li class="feat" id="v${esc(r.version)}"><div><h3>${esc(r.version)}</h3><p><time datetime="${r.date}">${day(r.date)}</time></p><p class="files">${Object.keys(p.systems).flatMap((s) => files(r, s).map((f) => `<a href="${f.url}">${esc(p.systems[s])}</a>`)).concat(`<a href="${r.url}">${esc(p.changes)}</a>`).join('')}</p></div><p class="meta">${badgeOf(r)}</p></li>`;
+    const num = (n) => n.toLocaleString(l === 'en' ? 'en-GB' : l);
+    const count = (label, rs) => { const d = downloads(rs); return d.total < downloadsFrom ? '' : `<p>${esc(label)}: ${num(d.total)} (${d.by.map(([s, n]) => `${esc(p.systems[s])}&nbsp;${num(n)}`).join(', ')})</p>`; };
+    const row = (r) => `<li class="feat" id="v${esc(r.version)}"><div><h3>${esc(r.version)}</h3><p><time datetime="${r.date}">${day(r.date)}</time></p>${count(p.downloads, [r])}<p class="files">${Object.keys(p.systems).flatMap((s) => files(r, s).map((f) => `<a href="${f.url}">${esc(p.systems[s])}</a>`)).concat(`<a href="${r.url}">${esc(p.changes)}</a>`).join('')}</p></div><p class="meta">${badgeOf(r)}</p></li>`;
     return `${head(t, { ...p, h1: latest ? p.h1ready : p.h1, lead: latest ? p.leadReady : p.lead })}<div class="wrap">${latest ? `<p class="newest">${esc(p.latest)}: <a href="#v${esc(latest.version)}">${esc(latest.version)}</a> ${badgeOf(latest)}</p>` : ''}<div class="cols dl">${p.plats.map(([n, ...r]) => `<section><h2>${n}</h2>${get(n.toLowerCase())}<dl>${r.map((x, i) => `<dt>${esc(p.rows[i])}</dt><dd>${esc(x)}</dd>`).join('')}</dl></section>`).join('')}</div></div>
-<section class="versions" id="versions"><div class="wrap two"><div><h2>${esc(p.versionsH)}</h2>${releases.length ? `<p>${esc(p.versionsP)}</p>` : ''}</div>${releases.length ? `<ul>${releases.map(row).join('')}</ul>` : `<div><h3>${esc(p.soonH)}</h3><p>${esc(p.soonP)}</p></div>`}</div></section>
+<section class="versions" id="versions"><div class="wrap two"><div><h2>${esc(p.versionsH)}</h2>${releases.length ? `<p>${esc(p.versionsP)}</p>${count(p.downloadsAll, releases)}` : ''}</div>${releases.length ? `<ul>${releases.map(row).join('')}</ul>` : `<div><h3>${esc(p.soonH)}</h3><p>${esc(p.soonP)}</p></div>`}</div></section>
 <section class="bug"><div class="wrap two"><h2>${esc(p.reqH)}</h2><p>${esc(p.reqP)}</p></div><div class="wrap two"><h2>${esc(p.fixH)}</h2><div><p>${esc(p.issuesP)}</p><p class="acts"><a class="btn" href="${config.bugReport}">${esc(t.nav.report)}</a><a class="btn ghost" href="${url(l, 'issues')}">${esc(t.nav.issues)}</a></p></div></div></section>`;
   },
 };

@@ -35,6 +35,8 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 
 A file of a release is offered when its name says the system: `macos` or `.dmg`, `windows` or `.exe`, `linux` or `.AppImage`; `source` is the source archive, and checksums are left out. The download buttons take the newest stable version, or the newest beta while there is none.
 
+A version with 100 downloads or more shows their number, in total and by system, and so does the sum of all versions (`downloadsFrom` in `build.mjs`). GitHub counts them for each file of a release; the source archive is left out. A release or a file deleted on GitHub takes its downloads out of the sum. The numbers are as old as the last publishing.
+
 ## Design
 
 - The ground is sand, `#efe7da`, close to that of Zonus's icon. Orange is only an accent: the arc, the heart of the waves, the play button.

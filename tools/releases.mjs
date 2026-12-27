@@ -22,7 +22,7 @@ export const convert = (list) => list.filter((r) => !r.draft).map((r) => ({
   channel: r.tag_name === 'nightly' ? 'nightly' : r.prerelease ? 'beta' : 'stable',
   date: r.published_at.slice(0, 10),
   url: r.html_url,
-  files: r.assets.map((a) => ({ system: systemOf(a.name), name: a.name, url: a.browser_download_url, size: a.size })).filter((f) => f.system),
+  files: r.assets.map((a) => ({ system: systemOf(a.name), name: a.name, url: a.browser_download_url, size: a.size, downloads: a.download_count })).filter((f) => f.system),
 })).sort((a, b) => b.date.localeCompare(a.date));
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
