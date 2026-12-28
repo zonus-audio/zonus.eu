@@ -22,6 +22,8 @@ jobs:
     permissions:
       contents: read
       pages: read
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,6 +37,15 @@ jobs:
         run: node tools/releases.mjs
       - run: node build.mjs
       - run: node check.mjs
+      # Compared with the published site, so before it is replaced. Only for the search engines: a failure
+      # here does not stop the publishing.
+      - id: changed
+        name: Find the changed pages
+        continue-on-error: true
+        run: |
+          urls=$(node tools/indexnow.mjs changed)
+          echo "changed: $urls"
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -62,3 +73,24 @@ jobs:
       - id: retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Tells Bing, Seznam and the others behind IndexNow which pages changed. The site is published by then, so a
+  # failure here does not fail the run.
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - env:
+          URLS: ${{ needs.build.outputs.changed }}
+        run: node tools/indexnow.mjs send $URLS

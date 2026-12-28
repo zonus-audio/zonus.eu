@@ -6,5 +6,7 @@ export const config = {
   issues: `${repo}/issues`,
   bugReport: `${repo}/issues/new?template=bug_report.yml`,
   featureRequest: `${repo}/issues/new?template=feature_request.yml`,
+  // Public by design: IndexNow reads it back from /<key>.txt to see that the site itself sent the addresses.
+  indexNowKey: 'c2931e118a8c42269420c348a6d64bc8',
   security: `${repo}/security/advisories/new`,
 };

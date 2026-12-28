@@ -111,7 +111,7 @@ ${Object.entries(areas).map(([k, v]) => `<section class="area" id="area-${k}"><h
     const mb = (n) => `${Math.max(1, Math.round(n / 1e6))} MB`;
     const get = (s) => (latest ? files(latest, s).map((f) => `<p class="get"><a class="btn" href="${f.url}">${esc(p.get)}</a><span>${esc(latest.version)}, ${mb(f.size)}</span></p>`).join('') : '');
     const num = (n) => n.toLocaleString(l === 'en' ? 'en-GB' : l);
-    const count = (label, rs) => { const d = downloads(rs); return d.total < downloadsFrom ? '' : `<p>${esc(label)}: ${num(d.total)} (${d.by.map(([s, n]) => `${esc(p.systems[s])}&nbsp;${num(n)}`).join(', ')})</p>`; };
+    const count = (label, rs) => { const d = downloads(rs); return d.total < downloadsFrom ? '' : `<p data-downloads>${esc(label)}: ${num(d.total)} (${d.by.map(([s, n]) => `${esc(p.systems[s])}&nbsp;${num(n)}`).join(', ')})</p>`; };
     const row = (r) => `<li class="feat" id="v${esc(r.version)}"><div><h3>${esc(r.version)}</h3><p><time datetime="${r.date}">${day(r.date)}</time></p>${count(p.downloads, [r])}<p class="files">${Object.keys(p.systems).flatMap((s) => files(r, s).map((f) => `<a href="${f.url}">${esc(p.systems[s])}</a>`)).concat(`<a href="${r.url}">${esc(p.changes)}</a>`).join('')}</p></div><p class="meta">${badgeOf(r)}</p></li>`;
     return `${head(t, { ...p, h1: latest ? p.h1ready : p.h1, lead: latest ? p.leadReady : p.lead })}<div class="wrap">${latest ? `<p class="newest">${esc(p.latest)}: <a href="#v${esc(latest.version)}">${esc(latest.version)}</a> ${badgeOf(latest)}</p>` : ''}<div class="cols dl">${p.plats.map(([n, ...r]) => `<section><h2>${n}</h2>${get(n.toLowerCase())}<dl>${latest ? `<dt>${esc(p.startH)}</dt><dd>${esc(p.start[n.toLowerCase()])}</dd>` : ''}${r.map((x, i) => `<dt>${esc(p.rows[i])}</dt><dd>${esc(x)}</dd>`).join('')}</dl></section>`).join('')}</div></div>
 <section class="versions" id="versions"><div class="wrap two"><div><h2>${esc(p.versionsH)}</h2>${releases.length ? `<p>${esc(p.versionsP)}</p>${count(p.downloadsAll, releases)}` : ''}</div>${releases.length ? `<ul>${releases.map(row).join('')}</ul>` : `<div><h3>${esc(p.soonH)}</h3><p>${esc(p.soonP)}</p></div>`}</div></section>
@@ -123,17 +123,26 @@ const head = (t, p) => `<header class="top"><div class="wrap"><h1>${esc(p.h1)}</
 
 // Steinberg's guidelines: a page that names ASIO shows the official logo, unaltered, and the notice, in English.
 const asio = '<div class="wrap asio"><img src="/img/asio-compatible.png" width="474" height="443" alt="ASIO Compatible"><p lang="en">ASIO is a registered trademark of Steinberg Media Technologies GmbH.</p></div>';
-const layout = (l, page, inner, { title, desc }, bare) => {
+// What the site describes, for search engines: https://schema.org/SoftwareApplication. On the home page only.
+const about = (l) => JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': `${config.origin}/#zonus`,
+  name: 'Zonus', description: ui[l].home.desc, url: `${config.origin}${url(l, 'home')}`, image: `${config.origin}/img/og.jpg`,
+  applicationCategory: 'MultimediaApplication', operatingSystem: 'macOS, Linux, Windows',
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html', sameAs: config.source,
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+  ...(latest && { softwareVersion: latest.version, downloadUrl: `${config.origin}${url(l, 'download')}` }),
+}).replace(/</g, '\\u003c');
+const layout = (l, page, inner, { title, seo, desc }, bare) => {
   const t = ui[l], alt = (x) => url(x, bare ? 'home' : page);
   const nav = (ks) => ks.map((k) => `<a href="${url(l, k)}"${k === page ? ' aria-current="page"' : ''}>${esc(t.nav[k])}</a>`).join('');
   const switcher = `<div class="langs" role="group" aria-label="${esc(t.langLabel)}">${langs.map((x) => `<a href="${alt(x)}" hreflang="${x}" lang="${x}" title="${ui[x].lang}" data-lang="${x}"${x === l ? ' aria-current="true"' : ''}>${x.toUpperCase()}</a>`).join('')}</div>`;
   const others = JSON.stringify(Object.fromEntries(langs.filter((x) => x !== l).map((x) => [x, [ui[x].suggest, ui[x].suggestGo, alt(x), ui[x].close]])));
-  const full = page === 'home' ? title : `${title} | Zonus`;
+  const full = seo ?? (page === 'home' ? title : `${title} | Zonus`);
   return `<!doctype html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(full)}</title><meta name="description" content="${esc(desc)}">
 ${bare ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${config.origin}${url(l, page)}">${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${config.origin}${url(x, page)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${config.origin}${url('en', page)}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zonus"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${config.origin}/img/og.jpg"><meta property="og:locale" content="${{ en: 'en_GB', de: 'de_DE', sk: 'sk_SK' }[l]}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#efe7da"><script>document.documentElement.classList.add("js")</script>
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${asset('site.css')}">${['site.js', 'motion.js', ...(page === 'home' ? ['home.js'] : [])].map((x) => `<script src="${asset(x)}" defer></script>`).join('')}</head>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${asset('site.css')}">${['site.js', 'motion.js', ...(page === 'home' ? ['home.js'] : [])].map((x) => `<script src="${asset(x)}" defer></script>`).join('')}${page === 'home' ? `<script type="application/ld+json">${about(l)}</script>` : ''}</head>
 <body class="p-${page}"><a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="bar"><div class="wrap"><a class="brand" href="${url(l, 'home')}">${logo}<span>Zonus</span></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${esc(t.menu)}</button><div id="menu"><nav aria-label="${esc(t.menu)}">${nav(['features', 'devices', 'roadmap', 'download', 'community'])}</nav>${switcher}</div></div></header>
 <main id="main">${inner}${/ASIO/.test(inner) ? asio : ''}</main>
@@ -151,6 +160,7 @@ for (const l of langs) for (const p of pages) put(join(url(l, p), 'index.html'),
 const e = ui.en.e404;
 put('404.html', layout('en', '404', `<section class="empty"><div class="wrap">${langs.map((l, i) => `<div lang="${l}"><h${i ? 2 : 1}>${esc(ui[l].e404.h1)}</h${i ? 2 : 1}><p>${esc(ui[l].e404.p)} <a href="${url(l, 'home')}">${esc(ui[l].e404.cta)}</a></p></div>`).join('')}</div></section>`, { title: e.title, desc: e.p }, true));
 put('CNAME', 'zonus.eu\n'); put('.nojekyll', '');
+put(`${config.indexNowKey}.txt`, config.indexNowKey);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${config.origin}/sitemap.xml\n`);
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${langs.flatMap((l) => pages.map((p) => `<url><loc>${config.origin}${url(l, p)}</loc></url>`)).join('')}</urlset>\n`);
 console.log(`dist/: ${langs.length * pages.length} pages, ${features.length} features, ${devices.length} devices`);

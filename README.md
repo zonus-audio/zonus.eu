@@ -11,6 +11,7 @@ A static site with no dependencies. Needs Node 21.2 or newer.
 ```bash
 node build.mjs   # writes dist/
 node check.mjs   # links, anchors, files, ids and missing values in dist/
+node tools/indexnow.mjs changed   # optional: the addresses whose page differs from the published one
 node tools/releases.mjs   # optional: the published versions into src/content/releases.json (do not commit it)
 ```
 
@@ -20,7 +21,7 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 | `src/content/devices.mjs` | The 50 devices and the Z-FX package. |
 | `src/content/issues.mjs` | Approved known issues. Empty until the first ones are approved. |
 | `src/content/ui.mjs` | All other copy in the three languages. The build fails when their keys differ. |
-| `src/content/config.mjs` | Addresses outside the site: the repository, its issue forms and private security reports. |
+| `src/content/config.mjs` | Addresses outside the site: the repository, its issue forms and private security reports. Also the public IndexNow key. |
 | `src/content/releases.json` | The versions, written by `tools/releases.mjs`. Empty in Git; the publishing workflow fills it. |
 | `src/content/song.json` | What the drawings play: the loudness of three bands and the notes, written by `tools/shots/score.py` from the audio example. |
 | `src/site.css`, `src/site.js` | Styles, and the menu, languages, picture viewer and catalogue filters. |
@@ -36,6 +37,14 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 A file of a release is offered when its name says the system: `macos` or `.dmg`, `windows` or `.exe`, `linux` or `.AppImage`; `source` is the source archive, and checksums are left out. The download buttons take the newest stable version, or the newest beta while there is none.
 
 A version with 100 downloads or more shows their number, in total and by system, and so does the sum of all versions (`downloadsFrom` in `build.mjs`). GitHub counts them for each file of a release; the source archive is left out. A release or a file deleted on GitHub takes its downloads out of the sum. The numbers are as old as the last publishing.
+
+## Search engines
+
+- `robots.txt` allows everything and names `sitemap.xml`, which lists every page in the three languages.
+- `seo` in `ui.mjs` is a page's whole title in the browser and in search results; `title` is its short name. `check.mjs` refuses two pages with the same title.
+- The home pages describe Zonus as a schema.org `SoftwareApplication`, with the version the download buttons offer. No ratings: there are none.
+- After publishing, the workflow sends the changed pages to [IndexNow](https://www.indexnow.org/), which passes them to Bing, Seznam, Yandex and others. New versions of scripts and styles and new download numbers alone do not count as a change. The key is public by design; the site serves it at `/<key>.txt`.
+- Google does not take part in IndexNow. It reads the sitemap, which is submitted by hand in Search Console.
 
 ## Design
 
