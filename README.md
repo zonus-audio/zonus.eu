@@ -19,6 +19,7 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 | --- | --- |
 | `src/content/features.mjs` | The one feature inventory. The catalogue and the roadmap both read it. |
 | `src/content/devices.mjs` | The 50 devices and the Z-FX package. |
+| `src/content/docs.mjs` | The long pages: the Drum Kit and how to prepare kits. Its first lines explain the blocks. |
 | `src/content/issues.mjs` | Approved known issues. Empty until the first ones are approved. |
 | `src/content/ui.mjs` | All other copy in the three languages. The build fails when their keys differ. |
 | `src/content/config.mjs` | Addresses outside the site: the repository, its issue forms and private security reports. Also the public IndexNow key. |

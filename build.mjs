@@ -5,16 +5,18 @@ import { dirname, join } from 'node:path';
 import { ui } from './src/content/ui.mjs';
 import { areas, features } from './src/content/features.mjs';
 import { devices, groups, zfx } from './src/content/devices.mjs';
+import { docs } from './src/content/docs.mjs';
 import { issues } from './src/content/issues.mjs';
 import { config } from './src/content/config.mjs';
 import song from './src/content/song.json' with { type: 'json' };
 import releases from './src/content/releases.json' with { type: 'json' };
 
 const root = import.meta.dirname, out = join(root, 'dist'), langs = ['en', 'de', 'sk'];
-const pages = ['home', 'features', 'devices', 'roadmap', 'issues', 'community', 'download'];
+const pages = ['home', 'features', 'devices', 'roadmap', 'issues', 'community', 'download', ...Object.keys(docs)];
 const read = (p) => readFileSync(join(root, 'src', p));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const url = (l, p) => (l === 'en' ? '/' : `/${l}/`) + (p === 'home' ? '' : `${p}/`);
+// p may carry an anchor: 'devices/drum-kit#library'.
+const url = (l, p) => (l === 'en' ? '/' : `/${l}/`) + (p === 'home' ? '' : p.replace(/#|$/, '/$&'));
 // Scripts and styles as they are served, with the song's data put in.
 const fill = (s, k, v) => { if (!s.includes(`/*${k}*/[]`)) throw new Error(`no place for ${k}`); return s.replace(`/*${k}*/[]`, () => v); };
 const served = {
@@ -36,6 +38,7 @@ const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 // The languages must say the same things.
 const shape = (o) => (o && typeof o === 'object' ? Object.keys(o).map((k) => [k, shape(o[k])]) : typeof o);
 for (const l of langs) if (JSON.stringify(shape(ui[l])) !== JSON.stringify(shape(ui.en))) throw new Error(`ui.${l} differs in shape from ui.en`);
+for (const [p, d] of Object.entries(docs)) for (const l of langs) if (JSON.stringify(shape(d[l])) !== JSON.stringify(shape(d.en))) throw new Error(`docs ${p}.${l} differs in shape from en`);
 for (const x of [...features, ...devices, ...issues]) for (const l of langs) if (!x[l] || x[l].length === 0) throw new Error(`${x.id}: no ${l}`);
 
 // Width and height out of a lossy WebP header, so no picture shifts the layout.
@@ -50,6 +53,22 @@ const pic = (name, alt, sizes, { mobile, eager, cls = '' } = {}) => {
 const zoom = (t, name, inner) => `<button class="zoom" type="button" data-full="/img/${name}-${Math.max(...widths[name])}.webp" aria-label="${esc(t.zoom)}">${inner}</button>`;
 const logo = '<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="33" pathLength="360" class="ring"/><circle cx="50" cy="52" r="33" pathLength="360" class="arc"/><path d="M34 36H66L34 68H66"/></svg>';
 const badge = (t, s) => `<span class="badge ${s}">${esc(t.status[s])}</span>`;
+
+// The text of the long pages (docs.mjs).
+const text = (l, s) => esc(s).split(/(`[^`]+`)/).map((x) => (x[0] === '`' && x.length > 1 ? `<code>${x.slice(1, -1)}</code>` : x
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, to) => `<a href="${to[0] === '@' ? url(l, to.slice(1)) : to}">${a}</a>`))).join('');
+const block = (t, l, b) => {
+  if (typeof b === 'string') return `<p>${text(l, b)}</p>`;
+  const [kind, ...x] = b;
+  if (kind === 'ul' || kind === 'ol') return `<${kind}>${x.map((i) => `<li>${text(l, i)}</li>`).join('')}</${kind}>`;
+  if (kind === 'table') return `<div class="scroll" tabindex="0" role="region" aria-label="${esc(x[0].join(', '))}"><table><thead><tr>${x[0].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.slice(1).map((r) => `<tr>${r.map((c) => `<td>${text(l, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (kind === 'code') return `<pre tabindex="0"><code>${esc(x[0])}</code></pre>`;
+  if (kind === 'pic') return `<figure>${zoom(t, x[0], pic(x[0], x[1], '(max-width:1000px) 94vw, 1010px'))}<figcaption>${esc(x[2])}</figcaption></figure>`;
+  throw new Error(`no block ${kind}`);
+};
+const doc = (t, l, p) => `${head(t, p)}<div class="wrap doc"><p class="note">${badge(t, 'dev')} ${esc(p.note)}</p><nav class="toc" aria-label="${esc(t.toc)}"><ul>${p.sections.map(([id, h]) => `<li><a href="#${id}">${esc(h)}</a></li>`).join('')}</ul></nav>
+${p.sections.map(([id, h, ...bs]) => `<section id="${id}"><h2>${esc(h)}</h2><div>${bs.map((b) => block(t, l, b)).join('')}</div></section>`).join('\n')}</div>`;
 
 const body = {
   home(t, l) {
@@ -73,7 +92,7 @@ const body = {
   features(t, l) {
     const p = t.features;
     const row = (f) => { const [a, b] = f[l], own = `f-${f.id}`, img = f.img ?? (widths[own] && own), c = img === 'concept';
-      return `<li class="feat" id="${f.id}" data-area="${f.area}" data-status="${f.status}" data-q="${esc(fold(`${a} ${b} ${f.en[0]} ${f.os ?? ''}`))}"><div><h3><a href="#${f.id}">${esc(a)}</a></h3><p>${esc(b)}</p></div><p class="meta">${badge(t, f.status)}${f.status !== 'built' && f.milestone ? `<span>${f.milestone}</span>` : ''}${f.os ? `<span>${f.os}</span>` : ''}</p>${img ? (c ? `<figure><img src="/img/concept-harmony.svg" width="1120" height="620" alt="${esc(t.roadmap.conceptAlt)}" loading="lazy"><figcaption>${esc(p.concept)}</figcaption></figure>` : zoom(t, img, pic(img, a, '(max-width:500px) 92vw, 440px'))) : ''}</li>`; };
+      return `<li class="feat" id="${f.id}" data-area="${f.area}" data-status="${f.status}" data-q="${esc(fold(`${a} ${b} ${f.en[0]} ${f.os ?? ''}`))}"><div><h3><a href="#${f.id}">${esc(a)}</a></h3><p>${esc(b)}</p>${f.more ? `<p><a href="${url(l, f.more)}">${esc(p.more)}</a></p>` : ''}</div><p class="meta">${badge(t, f.status)}${f.status !== 'built' && f.milestone ? `<span>${f.milestone}</span>` : ''}${f.os ? `<span>${f.os}</span>` : ''}</p>${img ? (c ? `<figure><img src="/img/concept-harmony.svg" width="1120" height="620" alt="${esc(t.roadmap.conceptAlt)}" loading="lazy"><figcaption>${esc(p.concept)}</figcaption></figure>` : zoom(t, img, pic(img, a, '(max-width:500px) 92vw, 440px'))) : ''}</li>`; };
     return `${head(t, p)}<div class="wrap cat"><form class="filters" role="search"><label class="q"><span>${esc(p.search)}</span><input id="q" type="search" autocomplete="off"></label><label><span>${esc(p.area)}</span><select id="area"><option value="">${esc(p.all)}</option>${Object.entries(areas).map(([k, v]) => `<option value="${k}">${esc(v[l])}</option>`).join('')}</select></label><label><span>${esc(p.status)}</span><select id="status"><option value="">${esc(p.any)}</option>${Object.entries(t.status).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><p class="count" role="status" data-forms="${esc(p.count.join('|'))}">${features.length} ${esc(p.count[2])}</p></form><p class="note">${esc(latest ? p.noteReady : p.note)}</p>
 ${Object.entries(areas).map(([k, v]) => `<section class="area" id="area-${k}"><h2>${esc(v[l])}</h2><ul>${features.filter((f) => f.area === k).map(row).join('')}</ul></section>`).join('')}<div class="none" hidden><p>${esc(p.none)}</p><button type="button" class="btn clear">${esc(p.clear)}</button></div></div>`;
   },
@@ -83,6 +102,7 @@ ${Object.entries(areas).map(([k, v]) => `<section class="area" id="area-${k}"><h
       return `<li class="device" id="${d.id}" data-area="${d.group}" data-q="${esc(fold(`${d.name} ${d[l]} ${groups[d.group][l]}`))}">${img}<h3>${d.name}</h3><p>${esc(d[l])}</p></li>`; };
     return `${head(t, p)}<div class="wrap cat"><form class="filters" role="search"><label class="q"><span>${esc(p.search)}</span><input id="q" type="search" autocomplete="off"></label><div class="chips" role="group" aria-label="${esc(p.title)}"><button type="button" data-area="" aria-pressed="true">${esc(p.all)}</button>${Object.entries(groups).map(([k, v]) => `<button type="button" data-area="${k}" aria-pressed="false">${esc(v[l])}</button>`).join('')}</div><p class="count" role="status" data-forms="${esc(p.count.join('|'))}">${devices.length} ${esc(p.count[2])}</p></form>
 <ul class="grid">${Object.keys(groups).flatMap((g) => devices.filter((d) => d.group === g)).map(card).join('')}</ul><div class="none" hidden><p>${esc(p.none)}</p><button type="button" class="btn clear">${esc(t.features.clear)}</button></div></div>
+<section class="soon" id="drumkit"><div class="wrap two"><div><h2>Drum Kit</h2><p>${badge(t, 'dev')}</p><p>${esc(p.drumP)}</p><p class="acts"><a class="btn" href="${url(l, 'devices/drum-kit')}">${esc(p.drumCta)}</a><a class="btn ghost" href="${url(l, 'drum-kits')}">${esc(p.drumKits)}</a></p></div>${zoom(t, 'drum-kit', pic('drum-kit', 'Drum Kit', '(max-width:860px) 94vw, 628px'))}</div></section>
 <section class="zfx"><div class="wrap two"><h2>${esc(p.zH)}</h2><div><p>${esc(p.zP)}</p><p class="names">${zfx.join(', ')}</p><p>${badge(t, 'planned')}</p><p>${esc(p.zNote)}</p></div></div></section>`;
   },
   roadmap(t, l) {
@@ -143,7 +163,7 @@ const layout = (l, page, inner, { title, seo, desc }, bare) => {
 ${bare ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${config.origin}${url(l, page)}">${langs.map((x) => `<link rel="alternate" hreflang="${x}" href="${config.origin}${url(x, page)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${config.origin}${url('en', page)}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zonus"><meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${config.origin}/img/og.jpg"><meta property="og:locale" content="${{ en: 'en_GB', de: 'de_DE', sk: 'sk_SK' }[l]}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#efe7da"><script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png"><link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${asset('site.css')}">${['site.js', 'motion.js', ...(page === 'home' ? ['home.js'] : [])].map((x) => `<script src="${asset(x)}" defer></script>`).join('')}${page === 'home' ? `<script type="application/ld+json">${about(l)}</script>` : ''}</head>
-<body class="p-${page}"><a class="skip" href="#main">${esc(t.skip)}</a>
+<body class="p-${page.replace('/', '-')}"><a class="skip" href="#main">${esc(t.skip)}</a>
 <header class="bar"><div class="wrap"><a class="brand" href="${url(l, 'home')}">${logo}<span>Zonus</span></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">${esc(t.menu)}</button><div id="menu"><nav aria-label="${esc(t.menu)}">${nav(['features', 'devices', 'roadmap', 'download', 'community'])}</nav>${switcher}</div></div></header>
 <main id="main">${inner}${/ASIO/.test(inner) ? asio : ''}</main>
 <footer data-tone="dark"><div class="wrap"><a class="brand" href="${url(l, 'home')}">${logo}<span>Zonus</span></a><nav aria-label="Zonus">${nav(['features', 'devices', 'roadmap', 'download', 'community', 'issues'])}<a href="${config.bugReport}">${esc(t.nav.report)}</a><a href="${config.featureRequest}">${esc(t.nav.feature)}</a><a href="${config.source}">${esc(t.nav.source)}</a></nav><div class="small"><p>${esc(t.foot.made)}</p><p>${esc(t.foot.demo)}</p><p>${esc(t.foot.privacy)}</p>${motion(t)}</div></div></footer>
@@ -156,7 +176,7 @@ rmSync(out, { recursive: true, force: true });
 for (const d of ['img', 'audio', 'fonts']) cpSync(join(root, 'src', d), join(out, d), { recursive: true });
 const put = (p, s) => { const f = join(out, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 for (const [p, s] of Object.entries(served)) put(p, s);
-for (const l of langs) for (const p of pages) put(join(url(l, p), 'index.html'), tidy(l, layout(l, p, body[p](ui[l], l), ui[l][p])));
+for (const l of langs) for (const p of pages) put(join(url(l, p), 'index.html'), tidy(l, docs[p] ? layout(l, p, doc(ui[l], l, docs[p][l]), docs[p][l]) : layout(l, p, body[p](ui[l], l), ui[l][p])));
 const e = ui.en.e404;
 put('404.html', layout('en', '404', `<section class="empty"><div class="wrap">${langs.map((l, i) => `<div lang="${l}"><h${i ? 2 : 1}>${esc(ui[l].e404.h1)}</h${i ? 2 : 1}><p>${esc(ui[l].e404.p)} <a href="${url(l, 'home')}">${esc(ui[l].e404.cta)}</a></p></div>`).join('')}</div></section>`, { title: e.title, desc: e.p }, true));
 put('CNAME', 'zonus.eu\n'); put('.nojekyll', '');

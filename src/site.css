@@ -141,3 +141,11 @@ footer nav{column-gap:28px}.suggest .wrap{gap:0 16px;padding:4px 0}.suggest span
 .asio{display:flex;gap:1rem;align-items:center;padding-block:2rem}
 .asio img{width:110px;height:auto;flex:none}
 .asio p{margin:0;font-size:.875rem}
+.doc{padding:40px 0 var(--gap)}.doc .note{background:#fff1e6;border-radius:var(--r);padding:16px 20px;max-width:none}.doc .note .badge{margin-right:8px}
+.toc ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}.toc a{display:inline-block;padding:10px 0;font-weight:600}
+.doc section{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px 48px;padding-top:clamp(56px,6vw,88px);scroll-margin-top:60px}.doc h2{font-size:clamp(26px,2.6vw,34px);line-height:1.08;letter-spacing:-.03em}
+.doc section>div>*+*{margin-top:20px}.doc ul,.doc ol{max-width:66ch}.doc section ul{list-style:disc;padding-left:22px}.doc ol{margin-bottom:0;padding-left:24px}.doc section li+li{margin-top:10px}.doc section>div>figure{margin-top:32px}.doc figcaption{margin-top:10px;font-size:16px;color:var(--soft)}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--bone);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}.doc pre{background:var(--night);color:var(--light);border-radius:var(--r);padding:20px;overflow-x:auto;font-size:15px;line-height:1.55}.doc pre code{background:none;padding:0;overflow-wrap:normal}
+.scroll{overflow-x:auto}.doc table{border-collapse:collapse;width:100%;font-size:16px}.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-bottom:1px solid var(--line)}.doc td:last-child,.doc th:last-child{padding-right:0}
+.soon{background:var(--straw);padding:clamp(56px,6vw,88px) 0;scroll-margin-top:60px}.soon .two{align-items:center}.soon p{margin-top:16px}
+@media (max-width:1000px){.doc section{grid-template-columns:minmax(0,1fr)}}
