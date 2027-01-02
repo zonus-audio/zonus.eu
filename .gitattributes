@@ -1,0 +1,2 @@
+# The Library's list is signed as it is: a changed line ending would make the signature wrong.
+src/library/* -text

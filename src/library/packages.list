@@ -1,0 +1,28 @@
+zonus-library-signature: c69ce15b3aeb72879d03e9f9d20c63e0d1c2de292ebdef322e6da344adf6cb035a40006e89ad7dd06bca912b6a4e00c6362d875d859de72c351ed0cb67c04a0b
+{
+  "format": "zonus-library",
+  "version": 1,
+  "serial": 1798904492,
+  "packages": [
+    {
+      "id": "eu.zonus.muldjordkit",
+      "kind": "kit",
+      "revision": 3,
+      "name": "MuldjordKit",
+      "author": "Lars Muldjord, DrumGizmo",
+      "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/sfzinstruments/DrumGizmo.MuldjordKit",
+      "contents": "Drum kit",
+      "size": 345162286,
+      "description": "A Tama Superstar with two kicks, four toms and a china, played with sticks. For rock and metal.",
+      "readme": "# MuldjordKit\n\nA Tama Superstar with two kicks, sampled by Lars Muldjord in 2010, while recording an album with it. A kit for rock and metal, with close microphones, overheads and a room.\n\n## What is in it\n\n- 17 strokes, all with sticks: up to 5 strengths, and up to 16 repetitions of the snare\n- Two kicks, left and right, on keys 36 and 35\n- Snare, and a pressed stroke of it on key 20\n- Three rack toms and a floor tom\n- Hi-hat closed and open\n- Two crashes, two rides with their bells, a china\n\nThe hi-hat has no half open steps and no foot, and the snare no side stick and no rim shot. Those keys play the nearest stroke that there is.\n\n## Microphones\n\n- Kicks: an AKG D112 inside each, and a trigger\n- Snare: Shure SM57 over and under it\n- Toms: AKG C516 ML\n- Hi-hat and both rides: Shure SM57\n- Overheads: a pair of Røde NT5\n- Room: a pair of t.bone RB500\n\nThe samples are 24-bit FLAC at 44.1 kHz.\n\n## What Zonus changed\n\n- The strokes have plain names and are on Zonus' keys, the same in every one of its kits.\n- Ten recordings of the kicks are left out, because their end is cut short.\n- Nothing else: the recordings are as they were published.\n\n## Who made it\n\nRecorded by Lars Muldjord for DrumGizmo, and mapped for SFZ players by kinwie, from whose version this kit is made. It is an old version of the MuldjordKit, for which the DrumGizmo team gives no support. Please do not ask them about this one.\n\nLicense: Creative Commons Attribution 4.0. You may use it in any music, also commercially. Whoever passes the samples on has to name the author and the license and say what was changed.\n\n- [The SFZ version](https://github.com/sfzinstruments/DrumGizmo.MuldjordKit)\n- [The current version, for DrumGizmo](https://www.drumgizmo.org/wiki/doku.php?id=kits:muldjordkit)\n- [The license](https://creativecommons.org/licenses/by/4.0/)\n",
+      "parts": [
+        {
+          "url": "https://github.com/zonus-audio/library/releases/download/eu.zonus.muldjordkit-3/eu.zonus.muldjordkit.zonkit",
+          "size": 345731470,
+          "sha256": "6b8035c6db6cea4871ac8c34231b46d85526a3afc1eda3af449366be23bb4557"
+        }
+      ]
+    }
+  ]
+}

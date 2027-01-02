@@ -28,6 +28,7 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 | `src/site.css`, `src/site.js` | Styles, and the menu, languages, picture viewer and catalogue filters. |
 | `src/motion.js` | The loop behind every moving drawing, the waves, and the switch that stops them. On every page. |
 | `src/home.js` | The home page: the wave that becomes the icon, the road of notes, the player, the mixer's looks. |
+| `src/library/packages.list` | The signed list of packages that Zonus's Library reads, served as it is at `/library/packages.list`. Made and signed in the repository of Zonus, never edited here. Not there until the first packages are published. |
 | `demo/` | The demo projects, to open in Zonus. Not part of the published site. |
 | `tools/shots/` | What made the demo session, the pictures and the audio. |
 
@@ -38,6 +39,14 @@ node tools/releases.mjs   # optional: the published versions into src/content/re
 A file of a release is offered when its name says the system: `macos` or `.dmg`, `windows` or `.exe`, `linux` or `.AppImage`; `source` is the source archive, and checksums are left out. The download buttons take the newest stable version, or the newest beta while there is none.
 
 A version with 100 downloads or more shows their number, in total and by system, and so does the sum of all versions (`downloadsFrom` in `build.mjs`). GitHub counts them for each file of a release; the source archive is left out. A release or a file deleted on GitHub takes its downloads out of the sum. The numbers are as old as the last publishing.
+
+## The Library
+
+Zonus asks for `/library/packages.list` when someone opens *Available* in its Library. The packages themselves are in the releases of `zonus-audio/library`.
+
+- The list is signed. `check.mjs` refuses one that no key in `libraryKeys` (`config.mjs`) has signed, so the published one stays as it was. Only public keys belong there.
+- `.gitattributes` keeps Git from changing its line endings, which would make the signature wrong.
+- Publish the packages first and the list after them: everything it names has to be there.
 
 ## Search engines
 

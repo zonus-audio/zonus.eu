@@ -1,6 +1,8 @@
 // Checks the built site: every internal link, anchor and file exists, ids are unique, pages have the basics. `node check.mjs`
+import { createPublicKey, verify } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { config } from './src/content/config.mjs';
 const dist = join(import.meta.dirname, 'dist'), bad = [];
 const pages = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
 const html = Object.fromEntries(pages.map((p) => [p, readFileSync(join(dist, p), 'utf8')]));
@@ -20,6 +22,15 @@ for (const [p, h] of Object.entries(html)) {
     const f = !path ? p : path.endsWith('/') ? join('.', path, 'index.html') : path.slice(1);
     if (!existsSync(join(dist, f))) bad.push(`${p}: ${r} is missing`); else if (frag && !ids(html[f]).includes(frag)) bad.push(`${p}: ${r} has no such anchor`);
   }
+}
+// The Library's list: signed by one of our keys, or Zonus refuses it. Its first line is the signature of all that follows.
+const list = join(dist, 'library/packages.list');
+if (existsSync(list)) {
+  const bytes = readFileSync(list), end = bytes.indexOf('\n'), text = bytes.subarray(end + 1);
+  const signature = bytes.subarray(0, Math.max(end, 0)).toString().match(/^zonus-library-signature: ([0-9a-f]{128})$/)?.[1];
+  const key = (hex) => createPublicKey({ key: Buffer.from(`302a300506032b6570032100${hex}`, 'hex'), format: 'der', type: 'spki' });
+  if (!signature || !config.libraryKeys.some((k) => verify(null, text, key(k), Buffer.from(signature, 'hex')))) bad.push('library/packages.list: not signed by a key in config.libraryKeys');
+  else console.log(`library: ${JSON.parse(text).packages.map((p) => `${p.name} ${p.revision}`).join(', ')}`);
 }
 for (const r of [...external].sort()) console.log('external', r);
 console.log(`${pages.length} pages, ${n} internal references, ${bad.length} problems`); if (bad.length) { console.log(bad.join('\n')); process.exit(1); }

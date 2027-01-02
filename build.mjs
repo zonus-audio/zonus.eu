@@ -1,5 +1,5 @@
 // Builds the static site into dist/. No dependencies: `node build.mjs`.
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { ui } from './src/content/ui.mjs';
@@ -174,6 +174,9 @@ ${bare ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href=
 const tidy = (l, html) => (l !== 'sk' ? html : html.replace(/>[^<]+</g, (x) => x.replace(/(?<=[\s>\u00a0(„])([aikosuvzAIKOSUVZ]) /g, '$1\u00a0')));
 rmSync(out, { recursive: true, force: true });
 for (const d of ['img', 'audio', 'fonts']) cpSync(join(root, 'src', d), join(out, d), { recursive: true });
+// The signed list that Zonus's Library reads, as it is. None until the first packages are published.
+const list = join(root, 'src/library/packages.list');
+if (existsSync(list)) cpSync(list, join(out, 'library/packages.list'));
 const put = (p, s) => { const f = join(out, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 for (const [p, s] of Object.entries(served)) put(p, s);
 for (const l of langs) for (const p of pages) put(join(url(l, p), 'index.html'), tidy(l, docs[p] ? layout(l, p, doc(ui[l], l, docs[p][l]), docs[p][l]) : layout(l, p, body[p](ui[l], l), ui[l][p])));
